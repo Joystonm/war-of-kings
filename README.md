@@ -191,7 +191,7 @@ Then, in every mode:
 - Battlefield: 8×8 stone board on a plinth with carved frame and coordinates, castle gatehouse,
   towers, crenellated walls, broken pillars, heraldic banners, braziers with flickering light,
   scattered weapons and shields, rubble, ground mist, dust motes, fog, warm key light + cool fill.
-- Premium UI: main menu (key art, Play / Solo / Lobby / How to Play / Settings / Credits), the Solo
+- Premium UI: main menu (key art, Play / Solo / Lobby / How to Play / Settings), the Solo
   panel (three difficulty cards with their search depth, White/Black toggle, "Begin Battle vs …"),
   the Lobby panel (create / join cards, 6-character code display with copy buttons, share link,
   relay status badge, name field, join-by-code form with inline validation and error messages),
@@ -201,7 +201,7 @@ Then, in every mode:
   connection-lost state), CHECK banner, promotion chooser, victory / draw overlay (mode-aware
   wording, Solo difficulty footnote, Lobby code footnote and the rematch handshake button), settings
   modal (sound, music, volumes, cinematics toggle, move hints, board coordinates, graphics quality
-  Low/Medium/High), How to Play, Credits.
+  Low/Medium/High), How to Play. (The Credits modal still exists in the code but is no longer linked from the menu.)
 - Audio: 100 % original procedural Web Audio synthesis (ambience, menu lament, battle drums and
   horn, sword clashes, horse, holy, heavy, death, check, promotion, victory/defeat stingers).
   No copyrighted recordings.
@@ -254,7 +254,7 @@ src/
     bridge.ts              tiny hook object between the game store and the lobby client
   ui/                      MainMenu, MenuPanels (Solo / Lobby panels), LoadingScreen, Hud, NoticeBanner,
                            PromotionModal, VictoryOverlay + victoryText (pure wording helper), Modals
-                           (How to Play / Settings / Credits), icons
+                           (How to Play / Settings; Credits modal kept but not linked from the menu), icons
   styles/                  global.css (tokens, base) + ui.css (components, responsive)
 tests/                     chessEngine, coordinates, sequence, duelAnimation, gameState (74) +
                            chessBot (14) + net (29: MQTT codec, lobby protocol, online/solo store, bot

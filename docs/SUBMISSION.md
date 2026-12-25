@@ -44,7 +44,7 @@ a sub-path instead of a root domain would need those paths prefix-adjusted.
 - Undo (normal moves, captures, castling, en passant, promotion; from the victory/draw overlay too),
   restart, return to menu, keyboard shortcuts (U, R, M, 1/2/3, Esc).
 
-### Game modes (main menu: Play · Solo · Lobby · How to Play · Settings · Credits)
+### Game modes (main menu: Play · Solo · Lobby · How to Play · Settings)
 - **Play** — local pass-and-play on one device (the original two-player mode).
 - **Solo vs the computer** — choose **Low**, **Medium** or **Expert** and play White or Black. A
   self-contained negamax engine (`src/engine/chessBot.ts`: alpha-beta, move ordering, quiescence
@@ -127,10 +127,10 @@ a sub-path instead of a root domain would need those paths prefix-adjusted.
 - Portrait/phone screens automatically pull the board camera back so the whole board fits.
 
 ### UI
-- Main menu with GMI Cloud key art (Play / How to Play / Settings / Credits), loading screen with
+- Main menu with GMI Cloud key art (Play / Solo / Lobby / How to Play / Settings), loading screen with
   real preload progress, HUD, CHECK banner, promotion chooser, victory / draw overlay, settings
   modal (sound, music, volumes, cinematics toggle, move hints, coordinates, graphics quality),
-  How to Play, Credits. Responsive down to 390 px; settings persisted in localStorage.
+  How to Play. Responsive down to 390 px; settings persisted in localStorage.
 
 ### Performance and robustness
 - One GLB per class, instanced 32×, per-instance material clones, shadow map/DPR by quality,
@@ -210,7 +210,7 @@ What the playtest covers, step by step:
 | 12 | Fool's mate 2…Qh4# by real clicks → 3–5 s checkmate cinematic → Victory View → victory overlay names Black → Play Again starts a new battle |
 | 13 | Sam Loyd 10-move stalemate → draw overlay → Undo returns to play |
 | 14 | Tactical / Dramatic presets; d2–d4 followed by rapid clicks on 8 squares cannot change the result; Black moves immediately afterwards |
-| 15 | Settings modal opens, Esc closes it; Menu → How to Play / Credits modals |
+| 15 | Settings modal opens, Esc closes it; Menu → How to Play modal; main menu shows 5 entries and no Credits button |
 | 16 | 390×844 mobile: menu and HUD have no horizontal overflow, bottom bar stays inside the viewport, board fully framed |
 
 Screenshots from this run are the numbered files in `docs/screenshots/` (mid-combat and checkmate

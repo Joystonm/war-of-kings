@@ -259,8 +259,8 @@ function check(name, cond, detail) {
         await openApp(solo);
         await sleep(800);
         const nav = await solo.evaluate(() => Array.from(document.querySelectorAll('.menu-nav .menu-item')).map((n) => (n.textContent || '').replace(/\s+/g, ' ').trim()));
-        check('menu shows 6 entries', nav.length === 6, nav);
-        check('menu has Play (local), Solo and Lobby entries', nav.length === 6 && /^Play/.test(nav[0]) && /^Solo/.test(nav[1]) && /^Lobby/.test(nav[2]), nav);
+        check('menu shows 5 entries (no Credits button)', nav.length === 5 && !nav.some((n) => /^Credits/.test(n)), nav);
+        check('menu has Play (local), Solo and Lobby entries', nav.length === 5 && /^Play/.test(nav[0]) && /^Solo/.test(nav[1]) && /^Lobby/.test(nav[2]), nav);
         check('Solo entry mentions Low / Medium / Expert', nav[1] && /Low \/ Medium \/ Expert/.test(nav[1]), nav[1]);
         check('Solo and Lobby are distinct buttons', (await count(solo, '.menu-item[data-mode="solo"]')) === 1 && (await count(solo, '.menu-item[data-mode="lobby"]')) === 1);
         await shot(solo, 'modes-menu.png');

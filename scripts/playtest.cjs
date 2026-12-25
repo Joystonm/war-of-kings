@@ -585,12 +585,8 @@ function check(name, cond, detail) {
     await shot('24-howto.png');
     await page.keyboard.press('Escape');
     await sleep(600);
-    await clickDom('.menu-item', 'Credits');
-    await sleep(800);
-    check('credits modal open', (await snap()).modal === 'credits', (await snap()).modal);
-    await shot('25-credits.png');
-    await page.keyboard.press('Escape');
-    await sleep(400);
+    const menuItems = await page.evaluate(() => Array.from(document.querySelectorAll('.menu-nav .menu-item')).map((n) => (n.textContent || '').replace(/\s+/g, ' ').trim()));
+    check('main menu has 5 entries and no Credits button', menuItems.length === 5 && !menuItems.some((t) => /^Credits/.test(t)), menuItems);
   });
 
   await step('16 mobile layout', async () => {

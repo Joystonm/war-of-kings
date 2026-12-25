@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { audio } from '../audio/audio.ts';
 import { useGameStore } from '../game/gameState.ts';
-import { BookIcon, CrownIcon, SettingsIcon, ShieldIcon, SwordIcon } from './icons.tsx';
+import { BookIcon, CrownIcon, SettingsIcon, SwordIcon } from './icons.tsx';
 import { MenuPanelHost } from './MenuPanels.tsx';
 import { useUiStore } from './uiState.ts';
 
@@ -59,7 +59,7 @@ export function MainMenu() {
     startGame();
   };
 
-  const open = (kind: 'howto' | 'settings' | 'credits') => {
+  const open = (kind: 'howto' | 'settings') => {
     void audio.unlock();
     audio.play('click', { volume: 0.6 });
     openModal(kind);
@@ -117,11 +117,6 @@ export function MainMenu() {
                 <SettingsIcon size={20} />
                 <span>Settings</span>
                 <em>Audio, camera, graphics</em>
-              </button>
-              <button type="button" className="menu-item" style={{ '--i': 5 } as React.CSSProperties} onClick={() => open('credits')}>
-                <ShieldIcon size={20} />
-                <span>Credits</span>
-                <em>Those who forged the realm</em>
               </button>
             </nav>
 
