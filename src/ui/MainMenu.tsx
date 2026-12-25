@@ -126,8 +126,6 @@ export function MainMenu() {
           </>
         )}
       </div>
-
-      <p className="menu-corner-credit">3D warriors forged with Tripo3D · Key art by GMI Cloud</p>
     </div>
   );
 }
