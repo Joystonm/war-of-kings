@@ -1,0 +1,183 @@
+loaded in 14838 ms
+
+== 01 menu
+  [PASS] phase is menu
+  [PASS] Play button visible
+  (shot 01-menu.png)
+  (7.5s)
+
+== 02 start battle
+  [PASS] Play button clicked
+  [PASS] phase playing after Play
+  [PASS] fresh board (32 pieces)
+  (shot 02-board-view.png)
+  [PASS] HUD present with White to move
+  (38.7s)
+
+== 03 selection + highlights
+  [PASS] e2 click lands on canvas
+  [PASS] e2 selected
+  [PASS] e2 shows 2 legal targets (e3, e4)
+  (shot 03-selection.png)
+  [PASS] clicking non-target clears selection
+  (14.5s)
+
+== 04 quiet move e4 (real clicks)
+  [PASS] sequence active after e2-e4
+  [PASS] kind is move
+  [PASS] move duration 0.5-0.9s
+  (shot 04-move-in-flight.png)
+  [PASS] history is [e4]
+  [PASS] turn passed to Black
+  [PASS] camera back in board view
+  [PASS] HUD turn medallion shows black
+  (19.2s)
+
+== 05 capture in Combat View (Nxe5, real clicks)
+  [PASS] six plies on the board
+  [PASS] knight f3 selected by click
+  [PASS] capture sequence active (Nxe5)
+  [PASS] capture duration 1.5-3s
+  [PASS] board clicks ignored during combat
+  [PASS] duel has three ordered clashes (block, counter, finisher)
+  [PASS] finisher lands before the defender falls
+  (shot 05-combat-approach.png)
+  (shot 06-combat-strike.png)
+  (shot 06b-combat-counter.png)
+  (shot 07-combat-death.png)
+  (shot 07b-combat-victory.png)
+  [PASS] history ends with Nxe5
+  [PASS] captured lists include a black pawn
+  [PASS] turn is Black after capture
+  [PASS] camera returned to board
+  (shot 08-after-capture.png)
+  [PASS] HUD captured row for White shows a piece
+  [PASS] HUD history mentions Nxe5
+  (79.9s)
+
+== 06 undo after capture
+  [PASS] Undo button enabled and clicked
+  [PASS] history shrinks by one
+  [PASS] turn returns to White
+  [PASS] captured list empty again
+  [PASS] knight selectable on f3 after undo
+  [PASS] knight can capture e5 again
+  (3.5s)
+
+== 07 check (not mate) + notice
+  [PASS] bishop c4 selected, f7 offered
+  [PASS] Bxf7+ sequence active
+  [PASS] history ends Bxf7+
+  [PASS] status.inCheck true, not mate
+  [PASS] notice is check
+  [PASS] CHECK banner visible
+  (shot 09-check.png)
+  [PASS] HUD turn medallion flags check
+  [PASS] check notice auto-clears
+  (53.7s)
+
+== 08 castling (kingside, real clicks)
+  [PASS] king e1 selected, g1 offered for castling
+  [PASS] castle sequence animates a second piece (the rook)
+  (shot 10-castling.png)
+  [PASS] history ends O-O
+  [PASS] king on g1, rook on f1 (rank 1 = RNBQ1RK1)
+  [PASS] black rank unchanged (r1bqk1nr)
+  (shot 11-after-castle.png)
+  (34.7s)
+
+== 09 en passant
+  [PASS] pawn e5 selected, d6 offered
+  [PASS] en passant is a capture sequence
+  [PASS] history ends exd6
+  [PASS] white pawn on d6, black d-pawn and e-pawn gone
+  (shot 12-en-passant.png)
+  (34.2s)
+
+== 10 promotion chooser (knight via real click)
+  [PASS] pawn h7 selected, g8 offered
+  [PASS] promotion chooser opens
+  [PASS] engine is locked while choosing
+  [PASS] four promotion cards offered
+  (shot 13-promotion.png)
+  [PASS] knight card clicked
+  [PASS] promotion capture sequence starts
+  (shot 14-promotion-battle.png)
+  [PASS] history ends hxg8=N
+  [PASS] a white knight stands on g8
+  (shot 15-after-promotion.png)
+  (55.9s)
+
+== 11 all four promotions resolve (engine-verified)
+  [PASS] promotion pending for q
+  [PASS] promotes to q
+  [PASS] promotion pending for r
+  [PASS] promotes to r
+  [PASS] promotion pending for b
+  [PASS] promotes to b
+  [PASS] promotion pending for n
+  [PASS] promotes to n
+  (15.2s)
+
+== 12 fool's mate: royal cinematic + victory screen
+  [PASS] queen d8 selected, h4 offered
+  [PASS] checkmate sequence active
+  [PASS] checkmate cinematic 3-5s
+  (shot 16-checkmate-approach.png)
+  (shot 17-checkmate-royal.png)
+  (shot 18-checkmate-royal-fall.png)
+  [PASS] status checkmate, winner black
+  [PASS] phase is gameover
+  [PASS] camera view victory
+  [PASS] victory overlay visible
+  [PASS] victory overlay names Black as victor
+  (shot 19-victory.png)
+  [PASS] Play Again clicked
+  [PASS] new battle started
+  (66.4s)
+
+== 13 stalemate draw + overlay
+  [PASS] all 19 plies of the stalemate line were legal
+  [PASS] stalemate reached
+  [PASS] draw overlay visible
+  [PASS] draw overlay announces stalemate
+  (shot 20-stalemate-draw.png)
+  [PASS] Undo from draw overlay returns to play
+  [PASS] back in playing phase
+  (14.5s)
+
+== 14 rapid clicks + camera presets
+  [PASS] Tactical preset clicked
+  [PASS] cameraPreset tactical
+  (shot 21-camera-tactical.png)
+  [PASS] Dramatic preset clicked
+  (shot 22-camera-dramatic.png)
+  [PASS] d2-d4 sequence started
+  [PASS] state unchanged by rapid clicks
+  [PASS] sequence finishes cleanly, Black to move
+  [PASS] Black moved immediately after the sequence
+  (59.4s)
+
+== 15 modals
+  [PASS] settings opened
+  [PASS] modal is settings
+  (shot 23-settings.png)
+  [PASS] Escape closes modal
+  [PASS] Menu button clicked
+  [PASS] howto modal open
+  (shot 24-howto.png)
+  [PASS] credits modal open
+  (shot 25-credits.png)
+  (25.5s)
+
+== 16 mobile layout
+  [PASS] mobile menu has no horizontal overflow
+  [PASS] mobile HUD has no horizontal overflow
+  [PASS] mobile bottom bar inside viewport
+  [PASS] no mobile page errors
+  (68.1s)
+
+===== SUMMARY =====
+102/102 checks passed
+console issues: 0
+exit 0

@@ -1,0 +1,415 @@
+{
+  "at": "2026-12-24T10:11:17.715Z",
+  "url": "http://127.0.0.1:4321/?noadapt=1",
+  "results": [
+    {
+      "name": "phase is menu",
+      "ok": true
+    },
+    {
+      "name": "Play button visible",
+      "ok": true
+    },
+    {
+      "name": "Play button clicked",
+      "ok": true
+    },
+    {
+      "name": "phase playing after Play",
+      "ok": true
+    },
+    {
+      "name": "fresh board (32 pieces)",
+      "ok": true
+    },
+    {
+      "name": "HUD present with White to move",
+      "ok": true
+    },
+    {
+      "name": "e2 click lands on canvas",
+      "ok": true
+    },
+    {
+      "name": "e2 selected",
+      "ok": true
+    },
+    {
+      "name": "e2 shows 2 legal targets (e3, e4)",
+      "ok": true
+    },
+    {
+      "name": "clicking non-target clears selection",
+      "ok": true
+    },
+    {
+      "name": "sequence active after e2-e4",
+      "ok": true
+    },
+    {
+      "name": "kind is move",
+      "ok": true
+    },
+    {
+      "name": "move duration 0.5-0.9s",
+      "ok": true
+    },
+    {
+      "name": "history is [e4]",
+      "ok": true
+    },
+    {
+      "name": "turn passed to Black",
+      "ok": true
+    },
+    {
+      "name": "camera back in board view",
+      "ok": true
+    },
+    {
+      "name": "HUD turn medallion shows black",
+      "ok": true
+    },
+    {
+      "name": "six plies on the board",
+      "ok": true
+    },
+    {
+      "name": "knight f3 selected by click",
+      "ok": true
+    },
+    {
+      "name": "capture sequence active (Nxe5)",
+      "ok": true
+    },
+    {
+      "name": "capture duration 1.5-3s",
+      "ok": true
+    },
+    {
+      "name": "board clicks ignored during combat",
+      "ok": true
+    },
+    {
+      "name": "duel has three ordered clashes (block, counter, finisher)",
+      "ok": true
+    },
+    {
+      "name": "finisher lands before the defender falls",
+      "ok": true
+    },
+    {
+      "name": "history ends with Nxe5",
+      "ok": true
+    },
+    {
+      "name": "captured lists include a black pawn",
+      "ok": true
+    },
+    {
+      "name": "turn is Black after capture",
+      "ok": true
+    },
+    {
+      "name": "camera returned to board",
+      "ok": true
+    },
+    {
+      "name": "HUD captured row for White shows a piece",
+      "ok": true
+    },
+    {
+      "name": "HUD history mentions Nxe5",
+      "ok": true
+    },
+    {
+      "name": "Undo button enabled and clicked",
+      "ok": true
+    },
+    {
+      "name": "history shrinks by one",
+      "ok": true
+    },
+    {
+      "name": "turn returns to White",
+      "ok": true
+    },
+    {
+      "name": "captured list empty again",
+      "ok": true
+    },
+    {
+      "name": "knight selectable on f3 after undo",
+      "ok": true
+    },
+    {
+      "name": "knight can capture e5 again",
+      "ok": true
+    },
+    {
+      "name": "bishop c4 selected, f7 offered",
+      "ok": true
+    },
+    {
+      "name": "Bxf7+ sequence active",
+      "ok": true
+    },
+    {
+      "name": "history ends Bxf7+",
+      "ok": true
+    },
+    {
+      "name": "status.inCheck true, not mate",
+      "ok": true
+    },
+    {
+      "name": "notice is check",
+      "ok": true
+    },
+    {
+      "name": "CHECK banner visible",
+      "ok": true
+    },
+    {
+      "name": "HUD turn medallion flags check",
+      "ok": true
+    },
+    {
+      "name": "check notice auto-clears",
+      "ok": true
+    },
+    {
+      "name": "king e1 selected, g1 offered for castling",
+      "ok": true
+    },
+    {
+      "name": "castle sequence animates a second piece (the rook)",
+      "ok": true
+    },
+    {
+      "name": "history ends O-O",
+      "ok": true
+    },
+    {
+      "name": "king on g1, rook on f1 (rank 1 = RNBQ1RK1)",
+      "ok": true
+    },
+    {
+      "name": "black rank unchanged (r1bqk1nr)",
+      "ok": true
+    },
+    {
+      "name": "pawn e5 selected, d6 offered",
+      "ok": true
+    },
+    {
+      "name": "en passant is a capture sequence",
+      "ok": true
+    },
+    {
+      "name": "history ends exd6",
+      "ok": true
+    },
+    {
+      "name": "white pawn on d6, black d-pawn and e-pawn gone",
+      "ok": true
+    },
+    {
+      "name": "pawn h7 selected, g8 offered",
+      "ok": true
+    },
+    {
+      "name": "promotion chooser opens",
+      "ok": true
+    },
+    {
+      "name": "engine is locked while choosing",
+      "ok": true
+    },
+    {
+      "name": "four promotion cards offered",
+      "ok": true
+    },
+    {
+      "name": "knight card clicked",
+      "ok": true
+    },
+    {
+      "name": "promotion capture sequence starts",
+      "ok": true
+    },
+    {
+      "name": "history ends hxg8=N",
+      "ok": true
+    },
+    {
+      "name": "a white knight stands on g8",
+      "ok": true
+    },
+    {
+      "name": "promotion pending for q",
+      "ok": true
+    },
+    {
+      "name": "promotes to q",
+      "ok": true
+    },
+    {
+      "name": "promotion pending for r",
+      "ok": true
+    },
+    {
+      "name": "promotes to r",
+      "ok": true
+    },
+    {
+      "name": "promotion pending for b",
+      "ok": true
+    },
+    {
+      "name": "promotes to b",
+      "ok": true
+    },
+    {
+      "name": "promotion pending for n",
+      "ok": true
+    },
+    {
+      "name": "promotes to n",
+      "ok": true
+    },
+    {
+      "name": "queen d8 selected, h4 offered",
+      "ok": true
+    },
+    {
+      "name": "checkmate sequence active",
+      "ok": true
+    },
+    {
+      "name": "checkmate cinematic 3-5s",
+      "ok": true
+    },
+    {
+      "name": "status checkmate, winner black",
+      "ok": true
+    },
+    {
+      "name": "phase is gameover",
+      "ok": true
+    },
+    {
+      "name": "camera view victory",
+      "ok": true
+    },
+    {
+      "name": "victory overlay visible",
+      "ok": true
+    },
+    {
+      "name": "victory overlay names Black as victor",
+      "ok": true
+    },
+    {
+      "name": "Play Again clicked",
+      "ok": true
+    },
+    {
+      "name": "new battle started",
+      "ok": true
+    },
+    {
+      "name": "all 19 plies of the stalemate line were legal",
+      "ok": true
+    },
+    {
+      "name": "stalemate reached",
+      "ok": true
+    },
+    {
+      "name": "draw overlay visible",
+      "ok": true
+    },
+    {
+      "name": "draw overlay announces stalemate",
+      "ok": true
+    },
+    {
+      "name": "Undo from draw overlay returns to play",
+      "ok": true
+    },
+    {
+      "name": "back in playing phase",
+      "ok": true
+    },
+    {
+      "name": "Tactical preset clicked",
+      "ok": true
+    },
+    {
+      "name": "cameraPreset tactical",
+      "ok": true
+    },
+    {
+      "name": "Dramatic preset clicked",
+      "ok": true
+    },
+    {
+      "name": "d2-d4 sequence started",
+      "ok": true
+    },
+    {
+      "name": "state unchanged by rapid clicks",
+      "ok": true
+    },
+    {
+      "name": "sequence finishes cleanly, Black to move",
+      "ok": true
+    },
+    {
+      "name": "Black moved immediately after the sequence",
+      "ok": true
+    },
+    {
+      "name": "settings opened",
+      "ok": true
+    },
+    {
+      "name": "modal is settings",
+      "ok": true
+    },
+    {
+      "name": "Escape closes modal",
+      "ok": true
+    },
+    {
+      "name": "Menu button clicked",
+      "ok": true
+    },
+    {
+      "name": "howto modal open",
+      "ok": true
+    },
+    {
+      "name": "credits modal open",
+      "ok": true
+    },
+    {
+      "name": "mobile menu has no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "mobile HUD has no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom bar inside viewport",
+      "ok": true
+    },
+    {
+      "name": "no mobile page errors",
+      "ok": true
+    }
+  ],
+  "logs": []
+}

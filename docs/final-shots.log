@@ -1,0 +1,42 @@
+shot 01-menu.png
+shot 02-board-view.png
+selection {"selected":"e2","targets":["e3","e4"]}
+shot 03-selection.png
+shot 21-camera-tactical.png
+shot 22-camera-dramatic.png
+{
+ "glbs": [
+  {
+   "file": "pawn.glb",
+   "status": 200,
+   "bytes": 2577288
+  },
+  {
+   "file": "knight.glb",
+   "status": 200,
+   "bytes": 6593032
+  },
+  {
+   "file": "bishop.glb",
+   "status": 200,
+   "bytes": 562524
+  },
+  {
+   "file": "rook.glb",
+   "status": 200,
+   "bytes": 557200
+  },
+  {
+   "file": "queen.glb",
+   "status": 200,
+   "bytes": 557816
+  },
+  {
+   "file": "king.glb",
+   "status": 200,
+   "bytes": 7046032
+  }
+ ],
+ "logs": []
+}
+exit=0

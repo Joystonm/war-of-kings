@@ -1,0 +1,242 @@
+{
+  "date": "2026-12-25T16:36:55.737Z",
+  "passed": 47,
+  "total": 55,
+  "results": [
+    {
+      "name": "host: Lobby menu item clicked",
+      "ok": true
+    },
+    {
+      "name": "host: lobby panel open, store idle",
+      "ok": true
+    },
+    {
+      "name": "host: two lobby cards (create / join)",
+      "ok": true
+    },
+    {
+      "name": "host: join button disabled with an empty code",
+      "ok": true
+    },
+    {
+      "name": "host: name typed",
+      "ok": true
+    },
+    {
+      "name": "host: Create lobby clicked",
+      "ok": true
+    },
+    {
+      "name": "host: lobby is waiting for an opponent",
+      "ok": true
+    },
+    {
+      "name": "host: 6-character code shown (2AM4BN)",
+      "ok": true
+    },
+    {
+      "name": "host: code matches the store",
+      "ok": true
+    },
+    {
+      "name": "host: share URL carries the code",
+      "ok": true
+    },
+    {
+      "name": "host: invite link points at this app",
+      "ok": true
+    },
+    {
+      "name": "host: relay connected",
+      "ok": true
+    },
+    {
+      "name": "host: relay badge says online",
+      "ok": true
+    },
+    {
+      "name": "host: waiting text mentions the opponent entering the code",
+      "ok": true
+    },
+    {
+      "name": "host: copy buttons offered",
+      "ok": true
+    },
+    {
+      "name": "invite code captured",
+      "ok": true
+    },
+    {
+      "name": "guest + third player loaded",
+      "ok": true
+    },
+    {
+      "name": "guest: invite link opens the Lobby panel",
+      "ok": true
+    },
+    {
+      "name": "guest: code prefilled from the link",
+      "ok": true
+    },
+    {
+      "name": "guest: lobby parameter removed from the URL after use",
+      "ok": true
+    },
+    {
+      "name": "guest: name typed",
+      "ok": true
+    },
+    {
+      "name": "guest: join button enabled with a full code",
+      "ok": true
+    },
+    {
+      "name": "guest: Join lobby clicked",
+      "ok": true
+    },
+    {
+      "name": "guest: enters the joining state",
+      "ok": true
+    },
+    {
+      "name": "guest seated as Black in an online battle",
+      "ok": true
+    },
+    {
+      "name": "guest knows the host name",
+      "ok": true
+    },
+    {
+      "name": "guest: lobby code + gameId 1",
+      "ok": true
+    },
+    {
+      "name": "host seated as White in an online battle",
+      "ok": true
+    },
+    {
+      "name": "host knows the guest name",
+      "ok": true
+    },
+    {
+      "name": "host: gameId 1, code kept",
+      "ok": true
+    },
+    {
+      "name": "host HUD chip: code, You are White, vs Morgana, opponent online",
+      "ok": true
+    },
+    {
+      "name": "guest HUD chip: code, You are Black, vs Arthur, opponent online",
+      "ok": true
+    },
+    {
+      "name": "host: Undo and Restart are disabled online",
+      "ok": true
+    },
+    {
+      "name": "guest: Undo and Restart are disabled online",
+      "ok": true
+    },
+    {
+      "name": "host: undo action is refused in online mode",
+      "ok": true
+    },
+    {
+      "name": "host cannot move a Black piece",
+      "ok": true
+    },
+    {
+      "name": "guest cannot move a White piece",
+      "ok": true
+    },
+    {
+      "name": "host plays e4",
+      "ok": true
+    },
+    {
+      "name": "lobby-05 moves sync both ways completed",
+      "ok": false,
+      "detail": "Error: waitFor timeout: guest receives e4\n    at waitFor (F:\\Chess\\scripts\\modes-check.cjs:125:47)\n    at async F:\\Chess\\scripts\\modes-check.cjs:478:18\n    at async step (F:\\Chess\\scripts\\modes-check.cjs:200:7)\n    at async F:\\Chess\\scripts\\modes-check.cjs:474:7"
+    },
+    {
+      "name": "short code keeps Join disabled",
+      "ok": true
+    },
+    {
+      "name": "6-character junk enables the button",
+      "ok": true
+    },
+    {
+      "name": "malformed code rejected with an explanation",
+      "ok": true
+    },
+    {
+      "name": "error box rendered",
+      "ok": true
+    },
+    {
+      "name": "Try again returns to the create/join cards",
+      "ok": true
+    },
+    {
+      "name": "code input is uppercased as typed",
+      "ok": true
+    },
+    {
+      "name": "typed code accepted by the form",
+      "ok": true
+    },
+    {
+      "name": "third player starts knocking (joining state shown)",
+      "ok": true
+    },
+    {
+      "name": "lobby-06 third player: bad codes, unknown lobby, full lobby completed",
+      "ok": false,
+      "detail": "Error: waitFor timeout: full lobby error\n    at waitFor (F:\\Chess\\scripts\\modes-check.cjs:125:47)\n    at async F:\\Chess\\scripts\\modes-check.cjs:528:13\n    at async step (F:\\Chess\\scripts\\modes-check.cjs:200:7)\n    at async F:\\Chess\\scripts\\modes-check.cjs:496:7"
+    },
+    {
+      "name": "host plays f3",
+      "ok": true
+    },
+    {
+      "name": "lobby-07 fool's mate: checkmate, VICTORY/DEFEAT overlays completed",
+      "ok": false,
+      "detail": "Error: waitFor timeout: guest receives f3\n    at waitFor (F:\\Chess\\scripts\\modes-check.cjs:125:47)\n    at async F:\\Chess\\scripts\\modes-check.cjs:556:9\n    at async step (F:\\Chess\\scripts\\modes-check.cjs:200:7)\n    at async F:\\Chess\\scripts\\modes-check.cjs:550:7"
+    },
+    {
+      "name": "guest clicks Request Rematch",
+      "ok": false
+    },
+    {
+      "name": "lobby-08 rematch handshake completed",
+      "ok": false,
+      "detail": "Error: waitFor timeout: guest wants rematch\n    at waitFor (F:\\Chess\\scripts\\modes-check.cjs:125:47)\n    at async F:\\Chess\\scripts\\modes-check.cjs:598:9\n    at async step (F:\\Chess\\scripts\\modes-check.cjs:200:7)\n    at async F:\\Chess\\scripts\\modes-check.cjs:595:7"
+    },
+    {
+      "name": "lobby-09 host reloads and resumes the match completed",
+      "ok": false,
+      "detail": "Error: Waiting failed\n    at <instance_members_initializer> (file:///C:/Users/User/AppData/Roaming/npm/node_modules/puppeteer/node_modules/puppeteer-core/lib/puppeteer/common/WaitTask.js:21:21)\n    at new WaitTask (file:///C:/Users/User/AppData/Roaming/npm/node_modules/puppeteer/node_modules/puppeteer-core/lib/puppeteer/common/WaitTask.js:27:16)\n    at IsolatedWorld.waitForFunction (file:///C:/Users/User/AppData/Roaming/npm/node_modules/puppeteer/node_modules/puppeteer-core/lib/puppeteer/api/Realm.js:49:26)\n    at CdpFrame.waitForFunction (file:///C:/Users/User/AppData/Roaming/npm/node_modules/puppeteer/node_modules/puppeteer-core/lib/puppeteer/api/Frame.js:585:43)\n    at CdpFrame.<anonymous> (file:///C:/Users/User/AppData/Roaming/npm/node_modules/puppeteer/node_modules/puppeteer-core/lib/puppeteer/util/decorators.js:101:27)\n    at CdpPage.waitForFunction (file:///C:/Users/User/AppData/Roaming/npm/node_modules/puppeteer/node_modules/puppeteer-core/lib/puppeteer/api/Page.js:1537:37)\n    at waitMenuReady (F:\\Chess\\scripts\\modes-check.cjs:134:8)\n    at F:\\Chess\\scripts\\modes-check.cjs:629:15\n    at async step (F:\\Chess\\scripts\\modes-check.cjs:200:7)\n    at async F:\\Chess\\scripts\\modes-check.cjs:627:7"
+    },
+    {
+      "name": "host clicks Menu",
+      "ok": false,
+      "detail": "missing"
+    },
+    {
+      "name": "lobby-10 host leaves the lobby completed",
+      "ok": false,
+      "detail": "Error: waitFor timeout: guest told host left\n    at waitFor (F:\\Chess\\scripts\\modes-check.cjs:125:47)\n    at async F:\\Chess\\scripts\\modes-check.cjs:651:18\n    at async step (F:\\Chess\\scripts\\modes-check.cjs:200:7)\n    at async F:\\Chess\\scripts\\modes-check.cjs:647:7"
+    }
+  ],
+  "logs": [],
+  "shotsTaken": [
+    "modes-lobby-panel.png",
+    "modes-lobby-waiting.png",
+    "modes-lobby-invite.png",
+    "modes-lobby-ingame-host.png",
+    "modes-lobby-ingame-guest.png"
+  ]
+}

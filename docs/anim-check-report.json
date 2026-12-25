@@ -1,0 +1,216 @@
+{
+  "date": "2026-12-24T10:41:50.078Z",
+  "passed": 50,
+  "total": 50,
+  "results": [
+    {
+      "name": "A: kind is capture",
+      "ok": true
+    },
+    {
+      "name": "A: attacker clip order is run → attack → guard → attack → victory → idle",
+      "ok": true
+    },
+    {
+      "name": "A: defender clip order is guard → hit → attack → hit → guard → hit → fall",
+      "ok": true
+    },
+    {
+      "name": "A: attacker attack playhead stays inside [1.39, 2.55] (seen 1.44..2.52)",
+      "ok": true
+    },
+    {
+      "name": "A: attacker guard playhead stays inside [0, 0.75] (seen 0.12..0.67)",
+      "ok": true
+    },
+    {
+      "name": "A: attacker victory playhead stays inside [0.35, 1.15] (seen 0.41..1.05)",
+      "ok": true
+    },
+    {
+      "name": "A: attacker run playhead stays inside [0, 0.75] (seen 0.08..0.7)",
+      "ok": true
+    },
+    {
+      "name": "A: attacker idle playhead stays inside [0, 15.375] (seen 0.01..0.47)",
+      "ok": true
+    },
+    {
+      "name": "A: defender hit playhead stays inside [0, 0.4] (seen 0.04..0.37)",
+      "ok": true
+    },
+    {
+      "name": "A: defender guard playhead stays inside [0, 0.75] (seen 0.03..0.5)",
+      "ok": true
+    },
+    {
+      "name": "A: defender attack playhead stays inside [1.39, 2.2] (seen 1.62..2.18)",
+      "ok": true
+    },
+    {
+      "name": "A: defender fall playhead stays inside [1.05, 2.05] (seen 1.11..2.05)",
+      "ok": true
+    },
+    {
+      "name": "A: attacker slash playhead is on the downswing/impact (≈2.20) at contact1",
+      "ok": true
+    },
+    {
+      "name": "A: defender enters the hit clip right at contact1",
+      "ok": true
+    },
+    {
+      "name": "A: defender counter swing starts at the counter beat",
+      "ok": true
+    },
+    {
+      "name": "A: defender counter slash reaches the impact pose (2.20) by contact2",
+      "ok": true
+    },
+    {
+      "name": "A: attacker is in the guard clip at contact2",
+      "ok": true
+    },
+    {
+      "name": "A: attacker finisher slash playhead is on the impact (≈2.20) at contact3",
+      "ok": true
+    },
+    {
+      "name": "A: victory clip reaches the arms-overhead pose (1.15) before settling",
+      "ok": true
+    },
+    {
+      "name": "A: attacker settles into the idle clip before the ghost retires",
+      "ok": true
+    },
+    {
+      "name": "A: defender is on the ground (fall playhead ≈ 2.05) at deathEnd",
+      "ok": true
+    },
+    {
+      "name": "A: fallen defender holds the ground pose at 2.05",
+      "ok": true
+    },
+    {
+      "name": "A: fallen defender is still held at the end of the sequence",
+      "ok": true
+    },
+    {
+      "name": "B: kind is capture",
+      "ok": true
+    },
+    {
+      "name": "B: attacker clip order is run → attack → guard → attack → victory → idle",
+      "ok": true
+    },
+    {
+      "name": "B: defender clip order is guard → hit → attack → hit → guard → hit → fall",
+      "ok": true
+    },
+    {
+      "name": "B: attacker attack playhead stays inside [0.99, 3] (seen 1.11..2.95)",
+      "ok": true
+    },
+    {
+      "name": "B: attacker guard playhead stays inside [0, 0.75] (seen 0.08..0.69)",
+      "ok": true
+    },
+    {
+      "name": "B: attacker victory playhead stays inside [0.35, 1.15] (seen 0.46..1.06)",
+      "ok": true
+    },
+    {
+      "name": "B: cast playhead is on the release thrust (≈2.65) at contact1",
+      "ok": true
+    },
+    {
+      "name": "B: cast playhead is on the release thrust (≈2.65) at contact3",
+      "ok": true
+    },
+    {
+      "name": "B: cleric is in the guard clip when the counter comes",
+      "ok": true
+    },
+    {
+      "name": "B: pawn defender counters with the slash clip reaching the impact pose (2.20) by contact2",
+      "ok": true
+    },
+    {
+      "name": "C: kind is capture",
+      "ok": true
+    },
+    {
+      "name": "C: attacker clip order is run → attack → guard → attack → victory → idle",
+      "ok": true
+    },
+    {
+      "name": "C: defender clip order is walk → fall",
+      "ok": true
+    },
+    {
+      "name": "C: mounted defender keeps walking until the finisher lands at contact3",
+      "ok": true
+    },
+    {
+      "name": "C: cut-down knight freezes on its last stride (2.05) and stays there",
+      "ok": true
+    },
+    {
+      "name": "C: the fall role starts right after contact3",
+      "ok": true
+    },
+    {
+      "name": "D: kind is checkmate",
+      "ok": true
+    },
+    {
+      "name": "D: attacker clip order is run → idle → victory → idle",
+      "ok": true
+    },
+    {
+      "name": "D: king clip order is guard → hit → fall",
+      "ok": true
+    },
+    {
+      "name": "D: no defender ghost on a quiet move",
+      "ok": true
+    },
+    {
+      "name": "D: king hit playhead stays inside [0, 0.4] (seen 0.01..0.39)",
+      "ok": true
+    },
+    {
+      "name": "D: king fall playhead stays inside [1.05, 2.05] (seen 1.07..2.05)",
+      "ok": true
+    },
+    {
+      "name": "D: checkmated king is on the hit clip mid-stagger",
+      "ok": true
+    },
+    {
+      "name": "D: king topples with the fall clip (1.05 → 2.05) and stays down",
+      "ok": true
+    },
+    {
+      "name": "D: king is still on the ground pose when the sequence ends",
+      "ok": true
+    },
+    {
+      "name": "D: delivering queen raises both arms in the victory clip",
+      "ok": true
+    },
+    {
+      "name": "D: delivering queen is back on idle when the sequence ends",
+      "ok": true
+    }
+  ],
+  "logs": [],
+  "shotsTaken": [
+    "clip-01-slash-impact.png",
+    "clip-02-victory.png",
+    "clip-03-fallen.png",
+    "clip-04-cast-release.png",
+    "clip-05-royal-stagger.png",
+    "clip-06-royal-down.png"
+  ]
+}

@@ -1,0 +1,78 @@
+
+== solo-01 menu entries
+  [PASS] menu shows 6 entries
+  [PASS] menu has Play (local), Solo and Lobby entries
+  [PASS] Solo entry mentions Low / Medium / Expert
+  [PASS] Solo and Lobby are distinct buttons
+  (shot modes-menu.png)
+  (20.4s)
+
+== solo-02 panel
+  [PASS] Solo menu item clicked
+  [PASS] menu panels to solo
+  [PASS] three difficulty cards
+  [PASS] cards are Low, Medium, Expert in order
+  [PASS] Medium is preselected by default
+  [PASS] cards state their search depth
+  [PASS] colour toggle offers White (pressed) and Black
+  [PASS] call to action names the selected level
+  (shot modes-solo-panel.png)
+  (1.9s)
+
+== solo-03 difficulty + colour selection
+  [PASS] Low selectable; CTA follows
+  [PASS] Expert selectable with its blurb
+  [PASS] CTA names Expert
+  [PASS] colour toggle: Black pressed
+  (shot modes-solo-panel-low-black.png)
+  (3.1s)
+
+== solo-04 battle vs Low as White
+  [PASS] start button clicked
+  [PASS] store is in solo mode vs Low as White
+  [PASS] fresh board, white to move, empty history
+  [PASS] bot is not thinking on the human turn
+  [PASS] HUD shows the solo chip
+  [PASS] clicking e2 selects the pawn with legal targets
+  [PASS] e4 played and its cinematic started
+  [PASS] bot waits for the cinematic to finish
+  [PASS] bot starts thinking once the cinematic ends
+  [PASS] HUD announces the bot is plotting
+  [PASS] HUD chip shows the thinking indicator
+  [FAIL] bot replies with a Black move (SAN) and the turn returns to White :: {"history":["e4","f6"],"turn":"w","fen":"rnbqkbnr/ppppp1pp/5p2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"}
+  [PASS] bot reply arrived in 398 ms (think pause 350 ms + search)
+  [PASS] bot search ran in the Web Worker
+  (shot modes-solo-battle.png)
+  [PASS] bot cannot be moved by the player (Black piece blocked)
+  [PASS] board settles on the human turn after the bot cinematic
+  (44.3s)
+
+== solo-05 undo and restart
+  [PASS] undo accepted
+  [PASS] undo rewinds the human move together with the bot reply
+  [PASS] bot does not move after undo (it is the human turn)
+  [PASS] second e4 accepted
+  [PASS] Restart resets the solo board immediately
+  [PASS] no stray bot move after Restart
+  (9.9s)
+
+== solo-06 battle vs Expert as Black
+  [PASS] returning to the menu reopens the Solo panel
+  [PASS] Expert + Black chosen
+  [PASS] start clicked
+  [PASS] solo vs Expert as Black
+  [PASS] HUD chip: Expert bot, You are Black
+  [PASS] player cannot open the game as Black
+  [PASS] bot opens as White in 1756 ms (Expert) and used the worker
+  [PASS] after the bot opening it is the human turn
+  [PASS] human Black move e7-e5 accepted
+  [PASS] Expert replies (3 plies on the board)
+  [PASS] Expert used the Web Worker for its reply
+  [PASS] undo as Black rewinds the bot reply and the human move
+  [PASS] undo back to the human turn does not trigger the bot again
+  (14.1s)
+
+===== SUMMARY =====
+50/51 checks passed
+screenshots: modes-menu.png, modes-solo-panel.png, modes-solo-panel-low-black.png, modes-solo-battle.png
+console issues: 0

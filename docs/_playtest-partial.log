@@ -1,0 +1,77 @@
+loaded in 15076 ms
+
+== 01 menu
+  [PASS] phase is menu
+  [PASS] Play button visible
+  (shot 01-menu.png)
+  (8.5s)
+
+== 02 start battle
+  [PASS] Play button clicked
+  [PASS] phase playing after Play
+  [PASS] fresh board (32 pieces)
+  (shot 02-board-view.png)
+  [PASS] HUD present with White to move
+  (43.4s)
+
+== 03 selection + highlights (skipped)
+
+== 04 quiet move e4 (real clicks)
+  [PASS] sequence active after e2-e4
+  [PASS] kind is move
+  [PASS] move duration 0.5-0.9s
+  (shot 04-move-in-flight.png)
+  [PASS] history is [e4]
+  [PASS] turn passed to Black
+  [PASS] camera back in board view
+  [PASS] HUD turn medallion shows black
+  (22.0s)
+
+== 05 capture in Combat View (Nxe5, real clicks)
+  [PASS] six plies on the board
+  [PASS] knight f3 selected by click
+  [PASS] capture sequence active (Nxe5)
+  [PASS] capture duration 1.5-3s
+  [PASS] board clicks ignored during combat
+  [PASS] duel has three ordered clashes (block, counter, finisher)
+  [PASS] finisher lands before the defender falls
+  (shot 05-combat-approach.png)
+  (shot 06-combat-strike.png)
+  (shot 06b-combat-counter.png)
+  (shot 07-combat-death.png)
+  (shot 07b-combat-victory.png)
+  [PASS] history ends with Nxe5
+  [PASS] captured lists include a black pawn
+  [PASS] turn is Black after capture
+  [PASS] camera returned to board
+  (shot 08-after-capture.png)
+  [PASS] HUD captured row for White shows a piece
+  [PASS] HUD history mentions Nxe5
+  (104.3s)
+
+== 06 undo after capture (skipped)
+
+== 07 check (not mate) + notice (skipped)
+
+== 08 castling (kingside, real clicks) (skipped)
+
+== 09 en passant (skipped)
+
+== 10 promotion chooser (knight via real click) (skipped)
+
+== 11 all four promotions resolve (engine-verified) (skipped)
+
+== 12 fool's mate: royal cinematic + victory screen (skipped)
+
+== 13 stalemate draw + overlay (skipped)
+
+== 14 rapid clicks + camera presets (skipped)
+
+== 15 modals (skipped)
+
+== 16 mobile layout (skipped)
+
+===== SUMMARY =====
+26/26 checks passed
+console issues: 0
+exit 0

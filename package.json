@@ -1,0 +1,39 @@
+{
+  "name": "war-of-kings",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WAR OF KINGS — a cinematic 3D medieval chess game. Every move is a battle. Every piece is a warrior.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "preview": "node scripts/serve.mjs dist 4321",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "typecheck": "node scripts/typecheck.mjs"
+  },
+  "keywords": [
+    "chess",
+    "three.js",
+    "react-three-fiber",
+    "webgl",
+    "game"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "chess.js": "^1.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0",
+    "zustand": "^5.1.1"
+  }
+}

@@ -1,0 +1,2621 @@
+
+
+<pasted_content id="a63e">
+# WAR OF KINGS
+
+## Complete Game Development Master Prompt
+
+**Tagline:** Every Move Is a Battle. Every Piece Is a Warrior.
+
+**Project type:** Cinematic 3D Chess Game
+**Visual style:** Realistic Medieval Warfare
+**Gameplay:** Classic Chess
+**3D Asset Generation:** Tripo3D
+**Image Generation:** GMI Cloud (maximum $10 budget)
+**Development:** Astra 6.3
+**Platform:** Browser-based 3D game
+**Recommended stack:** React, TypeScript, Three.js, React Three Fiber, Drei, chess.js
+
+---
+
+# 1. YOUR ROLE
+
+Act as a senior game developer, 3D gameplay engineer, technical artist, animation engineer, and UI/UX designer.
+
+Your task is to design and develop a complete browser-based 3D chess game called **WAR OF KINGS**.
+
+This is NOT a conventional chess game with 3D chess pieces.
+
+It is a realistic medieval battlefield where every chess piece is represented by an actual warrior, cavalry unit, royal commander, or siege unit.
+
+The fundamental chess rules must remain unchanged.
+
+However, whenever a piece moves, it physically travels across the battlefield. Whenever a piece captures another piece, the two units engage in a cinematic combat animation before the defeated unit is eliminated.
+
+The objective is to make players feel like they are commanding two medieval armies rather than moving chess pieces.
+
+Build a functional, polished, visually impressive game. Do not settle for a static scene, mockup, or non-interactive demonstration.
+
+# 2. GAME VISION
+
+Imagine a massive stone battlefield inside an abandoned medieval kingdom.
+
+Two armies stand on opposite sides of an enormous 8×8 chessboard.
+
+Each square represents a battlefield position.
+
+The White Army and Black Army face each other, waiting for their commanders to make the first move.
+
+When a player moves a knight, an armored cavalry warrior rides across the battlefield.
+
+When a pawn attacks another pawn, two infantry soldiers engage in sword combat.
+
+When a bishop attacks, a battle cleric uses a powerful magical or ranged attack.
+
+When the queen attacks, an elite royal warrior performs an impressive combat sequence.
+
+When a king is captured through checkmate, trigger a dramatic final sequence showing the defeat of the kingdom.
+
+**The chessboard controls the outcome. The animations communicate the battle.**
+
+Never allow combat animations to change the actual chess result.
+
+# 3. CORE GAMEPLAY
+
+Implement complete standard chess rules.
+
+Required functionality:
+
+- Standard 8×8 chessboard.
+- White and Black armies.
+- Two-player local gameplay.
+- Piece selection and legal move highlighting.
+- Click-to-move interaction.
+- Drag-and-drop movement as an optional interaction.
+- Full legal chess movement.
+- Check and checkmate.
+- Stalemate.
+- Castling on both sides.
+- En passant.
+- Pawn promotion.
+- Draw detection.
+- Move history.
+- Restart game.
+- Undo last move.
+- Turn indicators.
+- Captured-piece display.
+- Game-over and victory screens.
+
+Use chess.js as the authoritative chess rules engine.
+
+Never implement incomplete movement-only chess rules.
+
+The game must support complete standard chess notation and legal move validation.
+
+Do not let players move through illegal positions.
+
+## Gameplay flow
+
+1. Player selects a piece.
+2. Legal destination squares become highlighted.
+3. Player selects a destination.
+4. If the move is not a capture, the warrior moves to the destination.
+5. If the move is a capture, initiate the appropriate combat animation.
+6. The defeated unit plays a hit/death animation and disappears.
+7. The surviving unit occupies the destination square.
+8. Update the chess position and switch turns.
+
+The board must never become inconsistent with the chess engine state.
+
+# 4. THE TWO ARMIES
+
+There are six unique unit classes.
+
+Each class needs a recognizable appearance, weapons, armor, personality, and animation style.
+
+The same character model can be reused for multiple pieces of that class, with separate material variants for White and Black.
+
+Do not generate 32 completely different models.
+
+## 4.1 PAWN — THE INFANTRY
+
+Role: Basic frontline soldier.
+
+Appearance:
+
+- Medieval foot soldier.
+- Steel helmet.
+- Chainmail and plate armor.
+- Sword and shield.
+- Realistic proportions.
+- Simple but recognizable silhouette.
+
+Animations:
+
+- Idle: breathing, subtle weapon movement.
+- Walk: realistic armored soldier walking.
+- Attack: sword slash.
+- Hit: reacts to incoming attack.
+- Death: falls to the battlefield.
+
+Special behavior:
+
+When a pawn captures another pawn, show a short sword duel.
+
+When a pawn captures a more powerful unit, allow the infantry soldier to perform a dramatic finishing attack.
+
+## 4.2 KNIGHT — THE CAVALRY
+
+Role: Heavy mounted cavalry.
+
+Appearance:
+
+- Powerful armored medieval horse.
+- Armored rider.
+- Full steel armor.
+- Long sword or lance.
+- Detailed horse armor.
+- Realistic horse proportions.
+
+Animations:
+
+- Idle: horse breathing and head movement.
+- Move: horse walking or galloping.
+- Attack: powerful cavalry charge.
+- Hit: rider reacts to impact.
+- Death: rider falls or horse collapses safely.
+
+Special behavior:
+
+The knight should be one of the most visually impressive units.
+
+When capturing an enemy, the knight charges toward the opponent and performs a dramatic cavalry attack.
+
+The knight must also support the L-shaped chess movement.
+
+Do not make the knight move like an ordinary straight-line unit.
+
+## 4.3 BISHOP — THE BATTLE CLERIC
+
+Role: Religious military commander.
+
+Appearance:
+
+- Medieval battle priest.
+- Ornate armor.
+- Heavy robes over armor.
+- Staff or ceremonial weapon.
+- Distinctive headgear.
+- Realistic medieval fantasy proportions.
+
+Animations:
+
+- Idle: staff movement and subtle robe motion.
+- Move: walking with staff.
+- Attack: magical projectile or powerful staff strike.
+- Hit: stagger reaction.
+- Death: falls with a subtle magical effect.
+
+Special behavior:
+
+When attacking, the bishop raises their staff and releases a visual energy projectile toward the enemy.
+
+Keep the effect realistic and restrained.
+
+This is a historically inspired battlefield with subtle fantasy elements, not an exaggerated magical universe.
+
+## 4.4 ROOK — THE SIEGE GUARDIAN
+
+Role: Heavy armored battlefield unit.
+
+Appearance:
+
+- Massive armored medieval warrior.
+- Tower-inspired helmet and armor silhouette.
+- Heavy shield.
+- Large hammer or siege weapon.
+- Thick defensive armor.
+
+Animations:
+
+- Idle: heavy breathing and weapon movement.
+- Move: slow, powerful walking.
+- Attack: heavy weapon strike.
+- Hit: strong impact reaction.
+- Death: collapses with a heavy impact.
+
+Special behavior:
+
+The rook should feel powerful and difficult to defeat.
+
+Its capture animation should involve a heavy weapon attack with dust and impact effects.
+
+It must move in straight horizontal and vertical lines according to chess rules.
+
+## 4.5 QUEEN — THE ROYAL COMMANDER
+
+Role: Most powerful battlefield warrior.
+
+Appearance:
+
+- Elite female medieval warrior.
+- Royal battle armor.
+- Detailed crown or royal helmet.
+- Long sword.
+- Elegant but intimidating silhouette.
+- Rich armor detailing.
+
+Animations:
+
+- Idle: confident stance with subtle movement.
+- Move: fast, controlled walking.
+- Attack: elegant multi-hit sword combination.
+- Hit: defensive reaction.
+- Death: cinematic defeat animation.
+
+Special behavior:
+
+The queen must look and feel like the most powerful unit on the battlefield.
+
+Her attack animation should be faster and more elaborate than ordinary infantry.
+
+Do not make her look like a generic fantasy princess.
+
+She is a battlefield commander.
+
+## 4.6 KING — THE ROYAL CHAMPION
+
+Role: Central royal warrior.
+
+Appearance:
+
+- Powerful medieval king.
+- Heavy royal armor.
+- Crown integrated into helmet or headgear.
+- Large sword.
+- Royal cape.
+- Detailed armor and realistic proportions.
+
+Animations:
+
+- Idle: commanding stance.
+- Move: slow, authoritative walking.
+- Attack: powerful sword strike.
+- Hit: defensive stagger.
+- Death: dramatic royal defeat animation.
+
+Special behavior:
+
+The king should have a unique presence.
+
+When the game ends in checkmate, initiate a special cinematic sequence showing the defeat of the king.
+
+The king must never be captured through ordinary gameplay before checkmate. Follow chess rules.
+
+#
+
+## Global character generation requirements
+
+Apply these requirements to every character:
+
+- Full-body character.
+- Single isolated subject.
+- Centered composition.
+- Realistic medieval proportions.
+- Detailed armor and equipment.
+- Clean geometry.
+- No environment or background.
+- No text.
+- No watermark.
+- Game-ready topology where possible.
+- Consistent character scale.
+- Clear silhouette.
+- Compatible with humanoid rigging wherever applicable.
+- Weapons should be separate objects when practical.
+
+Generate separate White and Black material variants.
+
+White Army:
+
+- Silver steel armor.
+- Ivory and white cloth.
+- Subtle blue or gold accents.
+
+Black Army:
+
+- Dark gunmetal armor.
+- Black and charcoal cloth.
+- Subtle red or dark bronze accents.
+
+Both armies should have matching unit designs and recognizable silhouettes.
+
+## Tripo3D generation prompts
+
+### MODEL 01 — Infantry Pawn
+
+"Create a highly detailed realistic medieval infantry soldier, full-body character, wearing historically inspired steel plate armor and chainmail, medieval closed helmet, armored gloves, leather boots, carrying a medieval sword and shield, realistic human anatomy and proportions, detailed metal surfaces, authentic medieval military equipment, neutral standing pose suitable for character rigging and animation, isolated character, no background, no text, no environment, game-ready 3D character asset."
+
+### MODEL 02 — Mounted Knight
+
+"Create a realistic medieval heavy cavalry knight mounted on a powerful armored warhorse, complete horse body visible, detailed steel horse armor, armored medieval rider with closed helmet, lance and sword, realistic horse anatomy and proportions, historically inspired medieval military equipment, cinematic but physically believable design, isolated full-body 3D character, clean silhouette, neutral standing pose, no background, no text, no environment."
+
+### MODEL 03 — Bishop
+
+"Create a realistic medieval battle cleric warrior, full-body character, wearing ornate medieval steel armor combined with layered dark ceremonial robes, detailed shoulder armor, armored gloves, medieval battle staff, distinctive religious military headgear, realistic human anatomy, authentic medieval design with subtle fantasy influence, neutral standing pose suitable for rigging, isolated character, no background, no text."
+
+### MODEL 04 — Rook
+
+"Create a massive realistic medieval siege guardian warrior, full-body character, extremely heavy steel armor inspired by medieval fortress architecture, tower-shaped helmet silhouette, reinforced shoulder plates, massive war hammer and defensive shield, realistic human anatomy, intimidating military appearance, detailed metallic materials, neutral standing pose, isolated game-ready 3D character, no background, no text."
+
+### MODEL 05 — Queen
+
+"Create a highly detailed realistic medieval female royal warrior commander, full-body character, elegant but intimidating steel battle armor, royal helmet with subtle crown detailing, flowing royal battle cape, long medieval sword, detailed gauntlets, realistic female anatomy and proportions, historically inspired European medieval armor, elite military commander aesthetic, neutral standing pose suitable for rigging, isolated character, no background, no text."
+
+### MODEL 06 — King
+
+"Create a powerful realistic medieval king warrior, full-body character, heavy royal steel plate armor, crown integrated into an elaborate medieval battle helmet, royal cape, massive two-handed medieval sword, detailed shoulder armor and gauntlets, strong realistic human proportions, historically inspired royal military equipment, authoritative commanding stance, isolated game-ready 3D character, no background, no text."
+
+## Additional Tripo3D assets
+
+Generate these as separate models if the asset budget and time allow:
+
+1. Medieval warhorse without rider.
+2. Medieval sword.
+3. Medieval shield.
+4. Knight lance.
+5. Bishop staff.
+6. Rook war hammer.
+7. King greatsword.
+8. Queen sword.
+9. Stone castle gate.
+10. Medieval battlefield debris.
+11. Broken stone pillars.
+12. Medieval banners.
+
+## Animation preparation
+
+Generated models may not automatically include usable skeletons or animations.
+
+Prepare a pipeline for:
+
+- Rigging humanoid models.
+- Rigging the horse separately.
+- Retargeting animations.
+- Separating weapons from character meshes.
+- Creating animation controllers.
+- Exporting optimized GLB/GLTF assets.
+
+Use compatible Mixamo animations or other legally usable animation sources where appropriate.
+
+Do not assume every generated model will be compatible with Mixamo automatically.
+
+If a model cannot be rigged, identify the issue and provide a practical alternative.
+
+# 6. ANIMATION SYSTEM
+
+This is one of the most important parts of the entire project.
+
+The game must not look like characters sliding around the board.
+
+Every character should have a believable movement system.
+
+## Required animation states
+
+Create a reusable animation state machine:
+
+1. Idle.
+2. Walking.
+3. Running.
+4. Attack.
+5. Hit reaction.
+6. Death.
+7. Victory.
+8. Special ability.
+
+Use AnimationMixer and appropriate animation clips.
+
+## Capture animation sequence
+
+When a capture occurs:
+
+1. Identify the attacking unit.
+2. Identify the defending unit.
+3. Determine their respective character types.
+4. Move the attacking character toward the defender.
+5. Play the corresponding attack animation.
+6. Trigger weapon contact or projectile impact.
+7. Play the defender's hit reaction.
+8. Play the defender's death animation.
+9. Remove or fade out the defeated character.
+10. Move the attacking character into the captured square.
+11. Update the board and captured-piece UI.
+
+Use different animation combinations depending on the attacking unit.
+
+Examples:
+
+- Pawn vs Pawn: sword clash.
+- Knight vs Pawn: cavalry charge.
+- Queen vs Rook: elaborate sword attack.
+- Bishop vs Knight: projectile attack followed by a hit reaction.
+- King vs Pawn: royal sword strike.
+
+Avoid making every capture look identical.
+
+## Animation timing
+
+Keep normal movement relatively quick.
+
+Suggested timing:
+
+- Normal move: 0.5–0.9 seconds.
+- Cavalry movement: 0.7–1.2 seconds.
+- Capture sequence: 1.5–3 seconds.
+- Checkmate cinematic: 3–5 seconds.
+
+These are starting targets. Adjust for animation quality and responsiveness.
+
+Never block the entire game unnecessarily with long animations.
+
+Use a short cinematic camera movement during captures, then return to the normal board camera.
+
+# 7. BATTLEFIELD ENVIRONMENT
+
+Build a realistic medieval battlefield.
+
+## Environment design
+
+The battlefield should contain:
+
+- Large 8×8 stone chessboard.
+- Medieval castle ruins.
+- Stone walls.
+- Broken pillars.
+- Medieval banners.
+- Scattered weapons.
+- Battlefield debris.
+- Subtle fog.
+- Dust particles.
+- Atmospheric lighting.
+- Distant castle structures.
+
+The chessboard must remain the main focus.
+
+Do not allow decorative assets to interfere with the board or gameplay.
+
+## Lighting
+
+Use realistic PBR materials.
+
+Include:
+
+- Directional sunlight.
+- Soft ambient lighting.
+- Realistic shadows.
+- Environment reflections.
+- Subtle atmospheric fog.
+- Controlled contrast.
+
+Avoid excessive bloom and unrealistic neon effects.
+
+## Camera
+
+Create three camera modes:
+
+1. Board View: Default elevated perspective showing the entire chessboard.
+2. Combat View: Closer cinematic view when pieces capture each other.
+3. Victory View: Dramatic camera framing for checkmate.
+
+Camera transitions should be smooth.
+
+Players must always be able to understand the board position.
+
+Allow camera rotation and zoom with appropriate limits.
+
+# 8. GMI CLOUD IMAGE GENERATION
+
+GMI Cloud is used for image generation only.
+
+The total image-generation expenditure must NEVER exceed $10.
+
+This is a strict budget limit.
+
+Before generating any image, check the available model pricing and estimate the cost.
+
+Do not generate images unnecessarily.
+
+Do not regenerate images simply to experiment with different styles.
+
+## Budget allocation
+
+Proposed maximum allocation:
+
+- Battlefield concept art: $2.50.
+- Character design references: $3.00.
+- Game cover and promotional artwork: $2.00.
+- UI and visual effects references: $1.00.
+- Emergency iteration reserve: $1.50.
+
+Total maximum: $10.
+
+These are spending caps, not assumed API prices.
+
+If the available model costs make this allocation impractical, prioritize the battlefield and promotional image.
+
+## Image generation prompts
+
+### IMAGE 01 — Main Battlefield
+
+"Ultra-realistic cinematic medieval battlefield designed as a massive 8x8 stone chessboard, two opposing medieval armies facing each other, realistic European castle ruins, broken stone walls, medieval banners, scattered weapons, atmospheric dust, dramatic natural sunlight, physically based materials, highly detailed environment, premium AAA medieval strategy game environment concept art, wide cinematic composition, no text, no watermark."
+
+### IMAGE 02 — White Army
+
+"Realistic medieval silver-armored army standing in formation, infantry soldiers, mounted cavalry, royal commander, medieval battle cleric and heavy armored warriors, ivory and silver steel armor, subtle blue and gold accents, realistic medieval military equipment, cinematic lighting, high-detail AAA game concept art."
+
+### IMAGE 03 — Black Army
+
+"Realistic medieval dark-armored army standing in formation, infantry soldiers, mounted cavalry, royal commander, medieval battle cleric and heavy armored warriors, dark gunmetal armor, black cloth, subtle red and bronze accents, historically inspired medieval military equipment, cinematic lighting, high-detail AAA game concept art."
+
+### IMAGE 04 — Game Key Art
+
+"Epic cinematic realistic medieval chess battlefield, a powerful armored king and queen facing each other across an enormous stone chessboard, mounted knights charging in the distance, two armies preparing for battle, castle ruins, dramatic atmosphere, realistic steel armor, cinematic depth, premium AAA game promotional artwork, leave clean negative space for a title, no generated text, no watermark."
+
+Use GMI-generated images as visual references, promotional artwork, menus, loading screens, or UI assets.
+
+Do not use generated 2D character artwork as a replacement for the actual Tripo3D models.
+
+# 9. GAME UI / UX
+
+Create a polished game interface.
+
+Visual direction:
+
+- Premium medieval strategy game.
+- Dark stone and brushed-metal surfaces.
+- Muted gold accents.
+- Ivory typography.
+- Subtle animations.
+- Clean hierarchy.
+- Minimal clutter.
+
+Avoid generic gaming dashboards.
+
+## Main menu
+
+Create a cinematic landing screen with:
+
+- WAR OF KINGS title.
+- Animated battlefield background.
+- Play Game.
+- How to Play.
+- Settings.
+- Credits.
+
+## In-game interface
+
+Include:
+
+- White / Black turn indicator.
+- Current player status.
+- Captured pieces.
+- Move history.
+- Undo.
+- Restart.
+- Settings.
+- Camera controls.
+- Sound controls.
+
+## Piece selection
+
+When a piece is selected:
+
+- Highlight the selected square.
+- Display legal movement destinations.
+- Highlight the selected character subtly.
+- Show a clear selection indicator.
+
+Do not use excessive glowing effects.
+
+## Check notification
+
+When a king is in check:
+
+- Display a clear CHECK notification.
+- Highlight the king's square.
+- Add a subtle camera or lighting effect.
+
+## Checkmate sequence
+
+When checkmate occurs:
+
+- Pause normal gameplay.
+- Show a cinematic battlefield camera.
+- Highlight the defeated king.
+- Play the royal defeat animation.
+- Show the winning army.
+- Display CHECKMATE.
+- Provide Play Again and Main Menu options.
+
+# 10. TECHNICAL ARCHITECTURE
+
+Use a modular, maintainable architecture.
+
+Recommended stack:
+
+- React.
+- TypeScript.
+- Vite.
+- Three.js.
+- React Three Fiber.
+- Drei.
+- chess.js.
+- Zustand or an equivalent lightweight state manager.
+- GLTFLoader.
+- Web Audio API for sound.
+
+## Suggested project structure
+
+src/
+components/
+GameCanvas/
+ChessBoard/
+ChessPiece/
+Battlefield/
+Camera/
+Effects/
+GameUI/
+MainMenu/
+VictoryScreen/
+
+game/
+chessEngine.ts
+gameController.ts
+moveHandler.ts
+captureHandler.ts
+animationController.ts
+cameraController.ts
+gameState.ts
+
+assets/
+models/
+white/
+black/
+environment/
+weapons/
+
+```
+textures/
+audio/
+images/
+```
+
+animations/
+infantry/
+cavalry/
+bishop/
+rook/
+queen/
+king/
+
+hooks/
+useChessGame.ts
+useAnimation.ts
+useGameAudio.ts
+
+utils/
+boardCoordinates.ts
+assetLoader.ts
+performance.ts
+
+styles/
+App.tsx
+main.tsx
+
+## Chess engine integration
+
+Use chess.js as the source of truth.
+
+The Three.js scene must reflect the chess engine position.
+
+Create a coordinate mapping system between:
+
+- Algebraic chess coordinates (a1–h8).
+- Three.js world coordinates.
+- Character positions.
+- Legal movement destinations.
+
+The board must have consistent square spacing and orientation.
+
+White should appear at the bottom of the default board view.
+
+Black should appear at the opposite side.
+
+## Asset loading
+
+Build an asset manifest that maps chess piece types and colors to GLB files.
+
+Example:
+
+white:
+pawn: /assets/models/white/pawn.glb
+knight: /assets/models/white/knight.glb
+bishop: /assets/models/white/bishop.glb
+rook: /assets/models/white/rook.glb
+queen: /assets/models/white/queen.glb
+king: /assets/models/white/king.glb
+
+black:
+pawn: /assets/models/black/pawn.glb
+knight: /assets/models/black/knight.glb
+bishop: /assets/models/black/bishop.glb
+rook: /assets/models/black/rook.glb
+queen: /assets/models/black/queen.glb
+king: /assets/models/black/king.glb
+
+Do not assume these files already exist.
+
+Create placeholder geometry temporarily until the actual Tripo3D models are generated and imported.
+
+Make it easy to replace placeholders with final models without changing the chess logic.
+
+## Performance
+
+Target a smooth 60 FPS on reasonably capable desktop hardware.
+
+Implement:
+
+- Model reuse and instancing where appropriate.
+- Texture compression.
+- Efficient shadows.
+- Optimized lighting.
+- Lazy loading.
+- Asset preloading.
+- Animation cleanup.
+- Object disposal.
+- Limited particle counts.
+- Adaptive rendering quality if needed.
+
+Avoid loading multiple copies of the same model unnecessarily.
+
+The game must work in modern desktop browsers.
+
+# 11. AUDIO DESIGN
+
+Use original, licensed, or royalty-free audio.
+
+Required sounds:
+
+- Medieval battlefield ambience.
+- Armor movement.
+- Footsteps.
+- Horse movement.
+- Sword swings.
+- Metal clashes.
+- Heavy weapon impacts.
+- Magical projectile effects.
+- Character defeat sounds.
+- Check notification.
+- Victory music.
+
+Use positional audio for combat where practical.
+
+Do not use copyrighted music without permission.
+
+# 12. DEVELOPMENT PHASES
+
+Build this project incrementally.
+
+Do not try to implement every feature simultaneously.
+
+## PHASE 1 — Foundation
+
+Build:
+
+- React/Vite project.
+- Three.js scene.
+- 8×8 chessboard.
+- Correct chess coordinates.
+- Camera controls.
+- Chess.js integration.
+- Standard chess starting position.
+- Legal movement.
+- Turn management.
+
+Verification:
+
+- Every piece moves according to chess rules.
+- Illegal moves are rejected.
+- The board stays synchronized with chess.js.
+
+## PHASE 2 — Character Integration
+
+Build:
+
+- Model loading system.
+- White and Black material variants.
+- Character positioning.
+- Unit selection.
+- Idle animations.
+- Walking animations.
+
+Initially use placeholder models.
+
+Verification:
+
+- All 32 starting pieces render correctly.
+- Every piece is positioned on the correct square.
+- No model overlaps or floats.
+- Characters face the correct direction.
+
+## PHASE 3 — Movement Animations
+
+Build:
+
+- Pawn movement.
+- Knight movement.
+- Bishop movement.
+- Rook movement.
+- Queen movement.
+- King movement.
+
+Verification:
+
+- Models move smoothly.
+- Knight movement follows the actual L-shaped chess move.
+- No illegal movement is possible.
+- Animation completion updates the visual position correctly.
+
+## PHASE 4 — Combat System
+
+This is the project's main differentiator.
+
+Build:
+
+- Capture detection.
+- Combat animation controller.
+- Attack animations.
+- Hit reactions.
+- Death animations.
+- Impact effects.
+- Camera transitions.
+- Captured-piece handling.
+
+Verification:
+
+- Captures work for every piece type.
+- The correct defender disappears.
+- The attacker ends on the destination square.
+- Chess engine and visual board remain synchronized.
+- Rapid clicks cannot interrupt or duplicate a capture.
+
+## PHASE 5 — Battlefield and Visual Polish
+
+Build:
+
+- Castle environment.
+- Battlefield props.
+- Lighting.
+- Fog.
+- Particles.
+- Shadows.
+- Materials.
+- Environmental audio.
+
+Verification:
+
+- The chessboard remains readable.
+- The environment does not interfere with gameplay.
+- Performance remains acceptable.
+
+## PHASE 6 — UI and Complete Chess
+
+Build:
+
+- Main menu.
+- Turn indicator.
+- Move history.
+- Captured pieces.
+- Undo.
+- Restart.
+- Promotion chooser.
+- Check notification.
+- Checkmate sequence.
+- Victory screen.
+
+Verification:
+Test:
+
+- Castling.
+- En passant.
+- Pawn promotion.
+- Check.
+- Checkmate.
+- Stalemate.
+- Draw conditions.
+- Undo.
+- Restart.
+
+## PHASE 7 — Final Polish and Submission
+
+Build:
+
+- Loading screen.
+- Game instructions.
+- Sound settings.
+- Camera settings.
+- Responsive UI.
+- Error handling.
+- Final asset optimization.
+- Browser testing.
+
+Prepare:
+
+- Playable demo.
+- Screenshots.
+- Gameplay video.
+- Tripo3D asset-generation evidence.
+- Project documentation.
+- Devpost submission materials.
+
+# 13. MVP PRIORITIES
+
+If development time becomes limited, prioritize these features in order:
+
+1. Fully functional chess rules.
+2. Realistic 3D chessboard.
+3. Six distinct character classes.
+4. Smooth movement animations.
+5. Cinematic capture sequences.
+6. Checkmate cinematic.
+7. Battlefield environment.
+8. Premium UI.
+9. Sound design.
+10. Additional visual effects.
+
+A smaller polished game is better than a huge unfinished one.
+
+Do not spend excessive time generating decorative models before the gameplay works.
+
+# 14. TESTING REQUIREMENTS
+
+Test the following scenarios:
+
+- Pawn moving one square.
+- Pawn moving two squares.
+- Pawn capturing diagonally.
+- Knight moving in an L shape.
+- Bishop moving diagonally.
+- Rook moving horizontally and vertically.
+- Queen moving in all legal directions.
+- King moving one square.
+- Castling.
+- En passant.
+- Promotion to queen, rook, bishop and knight.
+- Check.
+- Checkmate.
+- Stalemate.
+- Undo after a normal move.
+- Undo after a capture.
+- Restart.
+- Repeated clicks during combat.
+- Switching turns after combat.
+- Browser refresh and asset-loading errors.
+
+Ensure there are no visual bugs, missing models, broken animations, or chess-state inconsistencies.
+
+# 15. DEVELOPMENT RULES
+
+Follow these instructions throughout development:
+
+1. Build actual functionality, not mockups.
+2. Do not generate 3D models through code.
+3. All final character models will be generated separately using Tripo3D.
+4. Provide individual prompts for every required model.
+5. Use GMI Cloud for image generation only, respecting the $10 budget.
+6. Never exceed the image-generation budget.
+7. Use placeholder models until the actual GLB files are available.
+8. Keep the game architecture modular.
+9. Do not hardcode chess movement logic independently of chess.js.
+10. Never allow an animation to change the chess outcome.
+11. Do not use generic placeholder animations as the final combat experience.
+12. Prioritize realistic movement and combat.
+13. Avoid cartoon visuals.
+14. Avoid excessive magical effects.
+15. Maintain a playable game throughout development.
+16. Test each phase before proceeding.
+17. Do not claim a feature is complete unless it has been tested.
+18. Do not silently skip difficult requirements.
+19. Keep the game browser-based and easy to run.
+20. Maintain a clear list of missing assets and unfinished features.
+
+# 16. HOW TO START
+
+Before writing the entire application:
+
+STEP 1:
+Inspect the current project directory and identify the existing framework, dependencies and files.
+
+STEP 2:
+Create a short implementation plan and identify any missing dependencies.
+
+STEP 3:
+Create the complete project architecture.
+
+STEP 4:
+Build Phase 1 first and verify that chess works correctly.
+
+STEP 5:
+Create the Tripo3D asset checklist and provide all individual generation prompts.
+
+STEP 6:
+Prepare the asset-import pipeline.
+
+STEP 7:
+Continue implementing the game phase by phase.
+
+STEP 8:
+After each phase, run the application, test it and fix errors before continuing.
+
+Do not stop after writing a plan. Start building the actual game.
+
+If you encounter a missing asset, use a temporary placeholder and continue developing.
+
+Do not wait for every model to be generated before implementing the rest of the game.
+
+# FINAL EXPECTATION
+
+The final result should feel like a premium medieval strategy game.
+
+When someone opens WAR OF KINGS, they should immediately see a realistic battlefield with two armies facing each other.
+
+When they move a piece, they should see an actual warrior moving.
+
+When they capture an opponent, they should see a cinematic battle.
+
+When they achieve checkmate, they should witness the defeat of the opposing king.
+
+The game must remain genuine, fully playable chess underneath all the cinematic visuals.
+
+**Do not build chess with 3D pieces. Build a medieval war that follows the rules of chess.**
+
+That is WAR OF KINGS.
+</pasted_content id="a63e">
+
+ 
+
+<pasted_content id="a63e">
+# 5. TRIPO3D MCP — AI 3D ASSET GENERATION
+
+IMPORTANT: All 3D models must be generated using the connected Tripo3D MCP tools.
+
+Do not ask me to manually generate models through the Tripo3D website.
+
+The coding agent must discover and use the available Tripo3D MCP tools to generate the assets directly.
+
+## Generation workflow
+
+1. Discover the available Tripo3D MCP tools and read their input requirements.
+2. Identify the available model-generation capabilities and supported output formats.
+3. Generate each character separately using its dedicated prompt.
+4. Wait for generation to complete and retrieve the resulting asset.
+5. Download or access the generated model using the returned asset reference.
+6. Integrate the model into the game's asset directory.
+7. Verify that the model loads correctly in Three.js.
+8. Check scale, orientation, materials and geometry.
+9. Prepare the model for rigging and animation.
+10. Record the generated asset reference and local file location.
+
+Do not invent MCP tool names, parameters, asset URLs or file paths. Use only the actual tools and outputs returned by Tripo3D MCP.
+
+## Generation order
+
+Generate assets incrementally:
+
+1. Infantry Pawn.
+2. Mounted Knight and Warhorse.
+3. King.
+4. Queen.
+5. Bishop.
+6. Rook.
+7. Additional environment and battlefield assets.
+
+Generate White and Black material variants wherever possible without unnecessarily regenerating identical geometry.
+
+## Animation compatibility
+
+Tripo3D-generated models may not automatically contain animation rigs.
+
+Inspect each generated model and determine whether it supports skeletal animation.
+
+If it does not:
+- Prepare it for compatible humanoid rigging.
+- Use Mixamo or another suitable animation pipeline.
+- Retarget compatible animation clips.
+- Handle the horse with a separate rigging and animation workflow.
+
+Never assume that a generated model is automatically animation-ready.
+
+## Important execution rules
+
+- Generate one test pawn first.
+- Verify the complete model-generation and retrieval workflow.
+- Verify that it renders inside the game.
+- Test rigging and animation compatibility.
+- Only then generate the remaining character models.
+- Avoid unnecessary duplicate generations.
+- Keep a manifest of every generated asset.
+- Never replace a working asset without a reason.
+
+The final game must use the actual generated Tripo3D assets, not permanent primitive placeholders.
+</pasted_content id="a63e">
+
+
+=====BLOCK=====
+
+
+
+<pasted_content id="a63e">
+# WAR OF KINGS
+
+## Complete Game Development Master Prompt
+
+**Tagline:** Every Move Is a Battle. Every Piece Is a Warrior.
+
+**Project type:** Cinematic 3D Chess Game
+**Visual style:** Realistic Medieval Warfare
+**Gameplay:** Classic Chess
+**3D Asset Generation:** Tripo3D
+**Image Generation:** GMI Cloud (maximum $10 budget)
+**Development:** Astra 6.3
+**Platform:** Browser-based 3D game
+**Recommended stack:** React, TypeScript, Three.js, React Three Fiber, Drei, chess.js
+
+---
+
+# 1. YOUR ROLE
+
+Act as a senior game developer, 3D gameplay engineer, technical artist, animation engineer, and UI/UX designer.
+
+Your task is to design and develop a complete browser-based 3D chess game called **WAR OF KINGS**.
+
+This is NOT a conventional chess game with 3D chess pieces.
+
+It is a realistic medieval battlefield where every chess piece is represented by an actual warrior, cavalry unit, royal commander, or siege unit.
+
+The fundamental chess rules must remain unchanged.
+
+However, whenever a piece moves, it physically travels across the battlefield. Whenever a piece captures another piece, the two units engage in a cinematic combat animation before the defeated unit is eliminated.
+
+The objective is to make players feel like they are commanding two medieval armies rather than moving chess pieces.
+
+Build a functional, polished, visually impressive game. Do not settle for a static scene, mockup, or non-interactive demonstration.
+
+# 2. GAME VISION
+
+Imagine a massive stone battlefield inside an abandoned medieval kingdom.
+
+Two armies stand on opposite sides of an enormous 8×8 chessboard.
+
+Each square represents a battlefield position.
+
+The White Army and Black Army face each other, waiting for their commanders to make the first move.
+
+When a player moves a knight, an armored cavalry warrior rides across the battlefield.
+
+When a pawn attacks another pawn, two infantry soldiers engage in sword combat.
+
+When a bishop attacks, a battle cleric uses a powerful magical or ranged attack.
+
+When the queen attacks, an elite royal warrior performs an impressive combat sequence.
+
+When a king is captured through checkmate, trigger a dramatic final sequence showing the defeat of the kingdom.
+
+**The chessboard controls the outcome. The animations communicate the battle.**
+
+Never allow combat animations to change the actual chess result.
+
+# 3. CORE GAMEPLAY
+
+Implement complete standard chess rules.
+
+Required functionality:
+
+- Standard 8×8 chessboard.
+- White and Black armies.
+- Two-player local gameplay.
+- Piece selection and legal move highlighting.
+- Click-to-move interaction.
+- Drag-and-drop movement as an optional interaction.
+- Full legal chess movement.
+- Check and checkmate.
+- Stalemate.
+- Castling on both sides.
+- En passant.
+- Pawn promotion.
+- Draw detection.
+- Move history.
+- Restart game.
+- Undo last move.
+- Turn indicators.
+- Captured-piece display.
+- Game-over and victory screens.
+
+Use chess.js as the authoritative chess rules engine.
+
+Never implement incomplete movement-only chess rules.
+
+The game must support complete standard chess notation and legal move validation.
+
+Do not let players move through illegal positions.
+
+## Gameplay flow
+
+1. Player selects a piece.
+2. Legal destination squares become highlighted.
+3. Player selects a destination.
+4. If the move is not a capture, the warrior moves to the destination.
+5. If the move is a capture, initiate the appropriate combat animation.
+6. The defeated unit plays a hit/death animation and disappears.
+7. The surviving unit occupies the destination square.
+8. Update the chess position and switch turns.
+
+The board must never become inconsistent with the chess engine state.
+
+# 4. THE TWO ARMIES
+
+There are six unique unit classes.
+
+Each class needs a recognizable appearance, weapons, armor, personality, and animation style.
+
+The same character model can be reused for multiple pieces of that class, with separate material variants for White and Black.
+
+Do not generate 32 completely different models.
+
+## 4.1 PAWN — THE INFANTRY
+
+Role: Basic frontline soldier.
+
+Appearance:
+
+- Medieval foot soldier.
+- Steel helmet.
+- Chainmail and plate armor.
+- Sword and shield.
+- Realistic proportions.
+- Simple but recognizable silhouette.
+
+Animations:
+
+- Idle: breathing, subtle weapon movement.
+- Walk: realistic armored soldier walking.
+- Attack: sword slash.
+- Hit: reacts to incoming attack.
+- Death: falls to the battlefield.
+
+Special behavior:
+
+When a pawn captures another pawn, show a short sword duel.
+
+When a pawn captures a more powerful unit, allow the infantry soldier to perform a dramatic finishing attack.
+
+## 4.2 KNIGHT — THE CAVALRY
+
+Role: Heavy mounted cavalry.
+
+Appearance:
+
+- Powerful armored medieval horse.
+- Armored rider.
+- Full steel armor.
+- Long sword or lance.
+- Detailed horse armor.
+- Realistic horse proportions.
+
+Animations:
+
+- Idle: horse breathing and head movement.
+- Move: horse walking or galloping.
+- Attack: powerful cavalry charge.
+- Hit: rider reacts to impact.
+- Death: rider falls or horse collapses safely.
+
+Special behavior:
+
+The knight should be one of the most visually impressive units.
+
+When capturing an enemy, the knight charges toward the opponent and performs a dramatic cavalry attack.
+
+The knight must also support the L-shaped chess movement.
+
+Do not make the knight move like an ordinary straight-line unit.
+
+## 4.3 BISHOP — THE BATTLE CLERIC
+
+Role: Religious military commander.
+
+Appearance:
+
+- Medieval battle priest.
+- Ornate armor.
+- Heavy robes over armor.
+- Staff or ceremonial weapon.
+- Distinctive headgear.
+- Realistic medieval fantasy proportions.
+
+Animations:
+
+- Idle: staff movement and subtle robe motion.
+- Move: walking with staff.
+- Attack: magical projectile or powerful staff strike.
+- Hit: stagger reaction.
+- Death: falls with a subtle magical effect.
+
+Special behavior:
+
+When attacking, the bishop raises their staff and releases a visual energy projectile toward the enemy.
+
+Keep the effect realistic and restrained.
+
+This is a historically inspired battlefield with subtle fantasy elements, not an exaggerated magical universe.
+
+## 4.4 ROOK — THE SIEGE GUARDIAN
+
+Role: Heavy armored battlefield unit.
+
+Appearance:
+
+- Massive armored medieval warrior.
+- Tower-inspired helmet and armor silhouette.
+- Heavy shield.
+- Large hammer or siege weapon.
+- Thick defensive armor.
+
+Animations:
+
+- Idle: heavy breathing and weapon movement.
+- Move: slow, powerful walking.
+- Attack: heavy weapon strike.
+- Hit: strong impact reaction.
+- Death: collapses with a heavy impact.
+
+Special behavior:
+
+The rook should feel powerful and difficult to defeat.
+
+Its capture animation should involve a heavy weapon attack with dust and impact effects.
+
+It must move in straight horizontal and vertical lines according to chess rules.
+
+## 4.5 QUEEN — THE ROYAL COMMANDER
+
+Role: Most powerful battlefield warrior.
+
+Appearance:
+
+- Elite female medieval warrior.
+- Royal battle armor.
+- Detailed crown or royal helmet.
+- Long sword.
+- Elegant but intimidating silhouette.
+- Rich armor detailing.
+
+Animations:
+
+- Idle: confident stance with subtle movement.
+- Move: fast, controlled walking.
+- Attack: elegant multi-hit sword combination.
+- Hit: defensive reaction.
+- Death: cinematic defeat animation.
+
+Special behavior:
+
+The queen must look and feel like the most powerful unit on the battlefield.
+
+Her attack animation should be faster and more elaborate than ordinary infantry.
+
+Do not make her look like a generic fantasy princess.
+
+She is a battlefield commander.
+
+## 4.6 KING — THE ROYAL CHAMPION
+
+Role: Central royal warrior.
+
+Appearance:
+
+- Powerful medieval king.
+- Heavy royal armor.
+- Crown integrated into helmet or headgear.
+- Large sword.
+- Royal cape.
+- Detailed armor and realistic proportions.
+
+Animations:
+
+- Idle: commanding stance.
+- Move: slow, authoritative walking.
+- Attack: powerful sword strike.
+- Hit: defensive stagger.
+- Death: dramatic royal defeat animation.
+
+Special behavior:
+
+The king should have a unique presence.
+
+When the game ends in checkmate, initiate a special cinematic sequence showing the defeat of the king.
+
+The king must never be captured through ordinary gameplay before checkmate. Follow chess rules.
+
+#
+
+## Global character generation requirements
+
+Apply these requirements to every character:
+
+- Full-body character.
+- Single isolated subject.
+- Centered composition.
+- Realistic medieval proportions.
+- Detailed armor and equipment.
+- Clean geometry.
+- No environment or background.
+- No text.
+- No watermark.
+- Game-ready topology where possible.
+- Consistent character scale.
+- Clear silhouette.
+- Compatible with humanoid rigging wherever applicable.
+- Weapons should be separate objects when practical.
+
+Generate separate White and Black material variants.
+
+White Army:
+
+- Silver steel armor.
+- Ivory and white cloth.
+- Subtle blue or gold accents.
+
+Black Army:
+
+- Dark gunmetal armor.
+- Black and charcoal cloth.
+- Subtle red or dark bronze accents.
+
+Both armies should have matching unit designs and recognizable silhouettes.
+
+## Tripo3D generation prompts
+
+### MODEL 01 — Infantry Pawn
+
+"Create a highly detailed realistic medieval infantry soldier, full-body character, wearing historically inspired steel plate armor and chainmail, medieval closed helmet, armored gloves, leather boots, carrying a medieval sword and shield, realistic human anatomy and proportions, detailed metal surfaces, authentic medieval military equipment, neutral standing pose suitable for character rigging and animation, isolated character, no background, no text, no environment, game-ready 3D character asset."
+
+### MODEL 02 — Mounted Knight
+
+"Create a realistic medieval heavy cavalry knight mounted on a powerful armored warhorse, complete horse body visible, detailed steel horse armor, armored medieval rider with closed helmet, lance and sword, realistic horse anatomy and proportions, historically inspired medieval military equipment, cinematic but physically believable design, isolated full-body 3D character, clean silhouette, neutral standing pose, no background, no text, no environment."
+
+### MODEL 03 — Bishop
+
+"Create a realistic medieval battle cleric warrior, full-body character, wearing ornate medieval steel armor combined with layered dark ceremonial robes, detailed shoulder armor, armored gloves, medieval battle staff, distinctive religious military headgear, realistic human anatomy, authentic medieval design with subtle fantasy influence, neutral standing pose suitable for rigging, isolated character, no background, no text."
+
+### MODEL 04 — Rook
+
+"Create a massive realistic medieval siege guardian warrior, full-body character, extremely heavy steel armor inspired by medieval fortress architecture, tower-shaped helmet silhouette, reinforced shoulder plates, massive war hammer and defensive shield, realistic human anatomy, intimidating military appearance, detailed metallic materials, neutral standing pose, isolated game-ready 3D character, no background, no text."
+
+### MODEL 05 — Queen
+
+"Create a highly detailed realistic medieval female royal warrior commander, full-body character, elegant but intimidating steel battle armor, royal helmet with subtle crown detailing, flowing royal battle cape, long medieval sword, detailed gauntlets, realistic female anatomy and proportions, historically inspired European medieval armor, elite military commander aesthetic, neutral standing pose suitable for rigging, isolated character, no background, no text."
+
+### MODEL 06 — King
+
+"Create a powerful realistic medieval king warrior, full-body character, heavy royal steel plate armor, crown integrated into an elaborate medieval battle helmet, royal cape, massive two-handed medieval sword, detailed shoulder armor and gauntlets, strong realistic human proportions, historically inspired royal military equipment, authoritative commanding stance, isolated game-ready 3D character, no background, no text."
+
+## Additional Tripo3D assets
+
+Generate these as separate models if the asset budget and time allow:
+
+1. Medieval warhorse without rider.
+2. Medieval sword.
+3. Medieval shield.
+4. Knight lance.
+5. Bishop staff.
+6. Rook war hammer.
+7. King greatsword.
+8. Queen sword.
+9. Stone castle gate.
+10. Medieval battlefield debris.
+11. Broken stone pillars.
+12. Medieval banners.
+
+## Animation preparation
+
+Generated models may not automatically include usable skeletons or animations.
+
+Prepare a pipeline for:
+
+- Rigging humanoid models.
+- Rigging the horse separately.
+- Retargeting animations.
+- Separating weapons from character meshes.
+- Creating animation controllers.
+- Exporting optimized GLB/GLTF assets.
+
+Use compatible Mixamo animations or other legally usable animation sources where appropriate.
+
+Do not assume every generated model will be compatible with Mixamo automatically.
+
+If a model cannot be rigged, identify the issue and provide a practical alternative.
+
+# 6. ANIMATION SYSTEM
+
+This is one of the most important parts of the entire project.
+
+The game must not look like characters sliding around the board.
+
+Every character should have a believable movement system.
+
+## Required animation states
+
+Create a reusable animation state machine:
+
+1. Idle.
+2. Walking.
+3. Running.
+4. Attack.
+5. Hit reaction.
+6. Death.
+7. Victory.
+8. Special ability.
+
+Use AnimationMixer and appropriate animation clips.
+
+## Capture animation sequence
+
+When a capture occurs:
+
+1. Identify the attacking unit.
+2. Identify the defending unit.
+3. Determine their respective character types.
+4. Move the attacking character toward the defender.
+5. Play the corresponding attack animation.
+6. Trigger weapon contact or projectile impact.
+7. Play the defender's hit reaction.
+8. Play the defender's death animation.
+9. Remove or fade out the defeated character.
+10. Move the attacking character into the captured square.
+11. Update the board and captured-piece UI.
+
+Use different animation combinations depending on the attacking unit.
+
+Examples:
+
+- Pawn vs Pawn: sword clash.
+- Knight vs Pawn: cavalry charge.
+- Queen vs Rook: elaborate sword attack.
+- Bishop vs Knight: projectile attack followed by a hit reaction.
+- King vs Pawn: royal sword strike.
+
+Avoid making every capture look identical.
+
+## Animation timing
+
+Keep normal movement relatively quick.
+
+Suggested timing:
+
+- Normal move: 0.5–0.9 seconds.
+- Cavalry movement: 0.7–1.2 seconds.
+- Capture sequence: 1.5–3 seconds.
+- Checkmate cinematic: 3–5 seconds.
+
+These are starting targets. Adjust for animation quality and responsiveness.
+
+Never block the entire game unnecessarily with long animations.
+
+Use a short cinematic camera movement during captures, then return to the normal board camera.
+
+# 7. BATTLEFIELD ENVIRONMENT
+
+Build a realistic medieval battlefield.
+
+## Environment design
+
+The battlefield should contain:
+
+- Large 8×8 stone chessboard.
+- Medieval castle ruins.
+- Stone walls.
+- Broken pillars.
+- Medieval banners.
+- Scattered weapons.
+- Battlefield debris.
+- Subtle fog.
+- Dust particles.
+- Atmospheric lighting.
+- Distant castle structures.
+
+The chessboard must remain the main focus.
+
+Do not allow decorative assets to interfere with the board or gameplay.
+
+## Lighting
+
+Use realistic PBR materials.
+
+Include:
+
+- Directional sunlight.
+- Soft ambient lighting.
+- Realistic shadows.
+- Environment reflections.
+- Subtle atmospheric fog.
+- Controlled contrast.
+
+Avoid excessive bloom and unrealistic neon effects.
+
+## Camera
+
+Create three camera modes:
+
+1. Board View: Default elevated perspective showing the entire chessboard.
+2. Combat View: Closer cinematic view when pieces capture each other.
+3. Victory View: Dramatic camera framing for checkmate.
+
+Camera transitions should be smooth.
+
+Players must always be able to understand the board position.
+
+Allow camera rotation and zoom with appropriate limits.
+
+# 8. GMI CLOUD IMAGE GENERATION
+
+GMI Cloud is used for image generation only.
+
+The total image-generation expenditure must NEVER exceed $10.
+
+This is a strict budget limit.
+
+Before generating any image, check the available model pricing and estimate the cost.
+
+Do not generate images unnecessarily.
+
+Do not regenerate images simply to experiment with different styles.
+
+## Budget allocation
+
+Proposed maximum allocation:
+
+- Battlefield concept art: $2.50.
+- Character design references: $3.00.
+- Game cover and promotional artwork: $2.00.
+- UI and visual effects references: $1.00.
+- Emergency iteration reserve: $1.50.
+
+Total maximum: $10.
+
+These are spending caps, not assumed API prices.
+
+If the available model costs make this allocation impractical, prioritize the battlefield and promotional image.
+
+## Image generation prompts
+
+### IMAGE 01 — Main Battlefield
+
+"Ultra-realistic cinematic medieval battlefield designed as a massive 8x8 stone chessboard, two opposing medieval armies facing each other, realistic European castle ruins, broken stone walls, medieval banners, scattered weapons, atmospheric dust, dramatic natural sunlight, physically based materials, highly detailed environment, premium AAA medieval strategy game environment concept art, wide cinematic composition, no text, no watermark."
+
+### IMAGE 02 — White Army
+
+"Realistic medieval silver-armored army standing in formation, infantry soldiers, mounted cavalry, royal commander, medieval battle cleric and heavy armored warriors, ivory and silver steel armor, subtle blue and gold accents, realistic medieval military equipment, cinematic lighting, high-detail AAA game concept art."
+
+### IMAGE 03 — Black Army
+
+"Realistic medieval dark-armored army standing in formation, infantry soldiers, mounted cavalry, royal commander, medieval battle cleric and heavy armored warriors, dark gunmetal armor, black cloth, subtle red and bronze accents, historically inspired medieval military equipment, cinematic lighting, high-detail AAA game concept art."
+
+### IMAGE 04 — Game Key Art
+
+"Epic cinematic realistic medieval chess battlefield, a powerful armored king and queen facing each other across an enormous stone chessboard, mounted knights charging in the distance, two armies preparing for battle, castle ruins, dramatic atmosphere, realistic steel armor, cinematic depth, premium AAA game promotional artwork, leave clean negative space for a title, no generated text, no watermark."
+
+Use GMI-generated images as visual references, promotional artwork, menus, loading screens, or UI assets.
+
+Do not use generated 2D character artwork as a replacement for the actual Tripo3D models.
+
+# 9. GAME UI / UX
+
+Create a polished game interface.
+
+Visual direction:
+
+- Premium medieval strategy game.
+- Dark stone and brushed-metal surfaces.
+- Muted gold accents.
+- Ivory typography.
+- Subtle animations.
+- Clean hierarchy.
+- Minimal clutter.
+
+Avoid generic gaming dashboards.
+
+## Main menu
+
+Create a cinematic landing screen with:
+
+- WAR OF KINGS title.
+- Animated battlefield background.
+- Play Game.
+- How to Play.
+- Settings.
+- Credits.
+
+## In-game interface
+
+Include:
+
+- White / Black turn indicator.
+- Current player status.
+- Captured pieces.
+- Move history.
+- Undo.
+- Restart.
+- Settings.
+- Camera controls.
+- Sound controls.
+
+## Piece selection
+
+When a piece is selected:
+
+- Highlight the selected square.
+- Display legal movement destinations.
+- Highlight the selected character subtly.
+- Show a clear selection indicator.
+
+Do not use excessive glowing effects.
+
+## Check notification
+
+When a king is in check:
+
+- Display a clear CHECK notification.
+- Highlight the king's square.
+- Add a subtle camera or lighting effect.
+
+## Checkmate sequence
+
+When checkmate occurs:
+
+- Pause normal gameplay.
+- Show a cinematic battlefield camera.
+- Highlight the defeated king.
+- Play the royal defeat animation.
+- Show the winning army.
+- Display CHECKMATE.
+- Provide Play Again and Main Menu options.
+
+# 10. TECHNICAL ARCHITECTURE
+
+Use a modular, maintainable architecture.
+
+Recommended stack:
+
+- React.
+- TypeScript.
+- Vite.
+- Three.js.
+- React Three Fiber.
+- Drei.
+- chess.js.
+- Zustand or an equivalent lightweight state manager.
+- GLTFLoader.
+- Web Audio API for sound.
+
+## Suggested project structure
+
+src/
+components/
+GameCanvas/
+ChessBoard/
+ChessPiece/
+Battlefield/
+Camera/
+Effects/
+GameUI/
+MainMenu/
+VictoryScreen/
+
+game/
+chessEngine.ts
+gameController.ts
+moveHandler.ts
+captureHandler.ts
+animationController.ts
+cameraController.ts
+gameState.ts
+
+assets/
+models/
+white/
+black/
+environment/
+weapons/
+
+```
+textures/
+audio/
+images/
+```
+
+animations/
+infantry/
+cavalry/
+bishop/
+rook/
+queen/
+king/
+
+hooks/
+useChessGame.ts
+useAnimation.ts
+useGameAudio.ts
+
+utils/
+boardCoordinates.ts
+assetLoader.ts
+performance.ts
+
+styles/
+App.tsx
+main.tsx
+
+## Chess engine integration
+
+Use chess.js as the source of truth.
+
+The Three.js scene must reflect the chess engine position.
+
+Create a coordinate mapping system between:
+
+- Algebraic chess coordinates (a1–h8).
+- Three.js world coordinates.
+- Character positions.
+- Legal movement destinations.
+
+The board must have consistent square spacing and orientation.
+
+White should appear at the bottom of the default board view.
+
+Black should appear at the opposite side.
+
+## Asset loading
+
+Build an asset manifest that maps chess piece types and colors to GLB files.
+
+Example:
+
+white:
+pawn: /assets/models/white/pawn.glb
+knight: /assets/models/white/knight.glb
+bishop: /assets/models/white/bishop.glb
+rook: /assets/models/white/rook.glb
+queen: /assets/models/white/queen.glb
+king: /assets/models/white/king.glb
+
+black:
+pawn: /assets/models/black/pawn.glb
+knight: /assets/models/black/knight.glb
+bishop: /assets/models/black/bishop.glb
+rook: /assets/models/black/rook.glb
+queen: /assets/models/black/queen.glb
+king: /assets/models/black/king.glb
+
+Do not assume these files already exist.
+
+Create placeholder geometry temporarily until the actual Tripo3D models are generated and imported.
+
+Make it easy to replace placeholders with final models without changing the chess logic.
+
+## Performance
+
+Target a smooth 60 FPS on reasonably capable desktop hardware.
+
+Implement:
+
+- Model reuse and instancing where appropriate.
+- Texture compression.
+- Efficient shadows.
+- Optimized lighting.
+- Lazy loading.
+- Asset preloading.
+- Animation cleanup.
+- Object disposal.
+- Limited particle counts.
+- Adaptive rendering quality if needed.
+
+Avoid loading multiple copies of the same model unnecessarily.
+
+The game must work in modern desktop browsers.
+
+# 11. AUDIO DESIGN
+
+Use original, licensed, or royalty-free audio.
+
+Required sounds:
+
+- Medieval battlefield ambience.
+- Armor movement.
+- Footsteps.
+- Horse movement.
+- Sword swings.
+- Metal clashes.
+- Heavy weapon impacts.
+- Magical projectile effects.
+- Character defeat sounds.
+- Check notification.
+- Victory music.
+
+Use positional audio for combat where practical.
+
+Do not use copyrighted music without permission.
+
+# 12. DEVELOPMENT PHASES
+
+Build this project incrementally.
+
+Do not try to implement every feature simultaneously.
+
+## PHASE 1 — Foundation
+
+Build:
+
+- React/Vite project.
+- Three.js scene.
+- 8×8 chessboard.
+- Correct chess coordinates.
+- Camera controls.
+- Chess.js integration.
+- Standard chess starting position.
+- Legal movement.
+- Turn management.
+
+Verification:
+
+- Every piece moves according to chess rules.
+- Illegal moves are rejected.
+- The board stays synchronized with chess.js.
+
+## PHASE 2 — Character Integration
+
+Build:
+
+- Model loading system.
+- White and Black material variants.
+- Character positioning.
+- Unit selection.
+- Idle animations.
+- Walking animations.
+
+Initially use placeholder models.
+
+Verification:
+
+- All 32 starting pieces render correctly.
+- Every piece is positioned on the correct square.
+- No model overlaps or floats.
+- Characters face the correct direction.
+
+## PHASE 3 — Movement Animations
+
+Build:
+
+- Pawn movement.
+- Knight movement.
+- Bishop movement.
+- Rook movement.
+- Queen movement.
+- King movement.
+
+Verification:
+
+- Models move smoothly.
+- Knight movement follows the actual L-shaped chess move.
+- No illegal movement is possible.
+- Animation completion updates the visual position correctly.
+
+## PHASE 4 — Combat System
+
+This is the project's main differentiator.
+
+Build:
+
+- Capture detection.
+- Combat animation controller.
+- Attack animations.
+- Hit reactions.
+- Death animations.
+- Impact effects.
+- Camera transitions.
+- Captured-piece handling.
+
+Verification:
+
+- Captures work for every piece type.
+- The correct defender disappears.
+- The attacker ends on the destination square.
+- Chess engine and visual board remain synchronized.
+- Rapid clicks cannot interrupt or duplicate a capture.
+
+## PHASE 5 — Battlefield and Visual Polish
+
+Build:
+
+- Castle environment.
+- Battlefield props.
+- Lighting.
+- Fog.
+- Particles.
+- Shadows.
+- Materials.
+- Environmental audio.
+
+Verification:
+
+- The chessboard remains readable.
+- The environment does not interfere with gameplay.
+- Performance remains acceptable.
+
+## PHASE 6 — UI and Complete Chess
+
+Build:
+
+- Main menu.
+- Turn indicator.
+- Move history.
+- Captured pieces.
+- Undo.
+- Restart.
+- Promotion chooser.
+- Check notification.
+- Checkmate sequence.
+- Victory screen.
+
+Verification:
+Test:
+
+- Castling.
+- En passant.
+- Pawn promotion.
+- Check.
+- Checkmate.
+- Stalemate.
+- Draw conditions.
+- Undo.
+- Restart.
+
+## PHASE 7 — Final Polish and Submission
+
+Build:
+
+- Loading screen.
+- Game instructions.
+- Sound settings.
+- Camera settings.
+- Responsive UI.
+- Error handling.
+- Final asset optimization.
+- Browser testing.
+
+Prepare:
+
+- Playable demo.
+- Screenshots.
+- Gameplay video.
+- Tripo3D asset-generation evidence.
+- Project documentation.
+- Devpost submission materials.
+
+# 13. MVP PRIORITIES
+
+If development time becomes limited, prioritize these features in order:
+
+1. Fully functional chess rules.
+2. Realistic 3D chessboard.
+3. Six distinct character classes.
+4. Smooth movement animations.
+5. Cinematic capture sequences.
+6. Checkmate cinematic.
+7. Battlefield environment.
+8. Premium UI.
+9. Sound design.
+10. Additional visual effects.
+
+A smaller polished game is better than a huge unfinished one.
+
+Do not spend excessive time generating decorative models before the gameplay works.
+
+# 14. TESTING REQUIREMENTS
+
+Test the following scenarios:
+
+- Pawn moving one square.
+- Pawn moving two squares.
+- Pawn capturing diagonally.
+- Knight moving in an L shape.
+- Bishop moving diagonally.
+- Rook moving horizontally and vertically.
+- Queen moving in all legal directions.
+- King moving one square.
+- Castling.
+- En passant.
+- Promotion to queen, rook, bishop and knight.
+- Check.
+- Checkmate.
+- Stalemate.
+- Undo after a normal move.
+- Undo after a capture.
+- Restart.
+- Repeated clicks during combat.
+- Switching turns after combat.
+- Browser refresh and asset-loading errors.
+
+Ensure there are no visual bugs, missing models, broken animations, or chess-state inconsistencies.
+
+# 15. DEVELOPMENT RULES
+
+Follow these instructions throughout development:
+
+1. Build actual functionality, not mockups.
+2. Do not generate 3D models through code.
+3. All final character models will be generated separately using Tripo3D.
+4. Provide individual prompts for every required model.
+5. Use GMI Cloud for image generation only, respecting the $10 budget.
+6. Never exceed the image-generation budget.
+7. Use placeholder models until the actual GLB files are available.
+8. Keep the game architecture modular.
+9. Do not hardcode chess movement logic independently of chess.js.
+10. Never allow an animation to change the chess outcome.
+11. Do not use generic placeholder animations as the final combat experience.
+12. Prioritize realistic movement and combat.
+13. Avoid cartoon visuals.
+14. Avoid excessive magical effects.
+15. Maintain a playable game throughout development.
+16. Test each phase before proceeding.
+17. Do not claim a feature is complete unless it has been tested.
+18. Do not silently skip difficult requirements.
+19. Keep the game browser-based and easy to run.
+20. Maintain a clear list of missing assets and unfinished features.
+
+# 16. HOW TO START
+
+Before writing the entire application:
+
+STEP 1:
+Inspect the current project directory and identify the existing framework, dependencies and files.
+
+STEP 2:
+Create a short implementation plan and identify any missing dependencies.
+
+STEP 3:
+Create the complete project architecture.
+
+STEP 4:
+Build Phase 1 first and verify that chess works correctly.
+
+STEP 5:
+Create the Tripo3D asset checklist and provide all individual generation prompts.
+
+STEP 6:
+Prepare the asset-import pipeline.
+
+STEP 7:
+Continue implementing the game phase by phase.
+
+STEP 8:
+After each phase, run the application, test it and fix errors before continuing.
+
+Do not stop after writing a plan. Start building the actual game.
+
+If you encounter a missing asset, use a temporary placeholder and continue developing.
+
+Do not wait for every model to be generated before implementing the rest of the game.
+
+# FINAL EXPECTATION
+
+The final result should feel like a premium medieval strategy game.
+
+When someone opens WAR OF KINGS, they should immediately see a realistic battlefield with two armies facing each other.
+
+When they move a piece, they should see an actual warrior moving.
+
+When they capture an opponent, they should see a cinematic battle.
+
+When they achieve checkmate, they should witness the defeat of the opposing king.
+
+The game must remain genuine, fully playable chess underneath all the cinematic visuals.
+
+**Do not build chess with 3D pieces. Build a medieval war that follows the rules of chess.**
+
+That is WAR OF KINGS.
+</pasted_content id="a63e">
+
+ 
+
+<pasted_content id="a63e">
+# 5. TRIPO3D MCP — AI 3D ASSET GENERATION
+
+IMPORTANT: All 3D models must be generated using the connected Tripo3D MCP tools.
+
+Do not ask me to manually generate models through the Tripo3D website.
+
+The coding agent must discover and use the available Tripo3D MCP tools to generate the assets directly.
+
+## Generation workflow
+
+1. Discover the available Tripo3D MCP tools and read their input requirements.
+2. Identify the available model-generation capabilities and supported output formats.
+3. Generate each character separately using its dedicated prompt.
+4. Wait for generation to complete and retrieve the resulting asset.
+5. Download or access the generated model using the returned asset reference.
+6. Integrate the model into the game's asset directory.
+7. Verify that the model loads correctly in Three.js.
+8. Check scale, orientation, materials and geometry.
+9. Prepare the model for rigging and animation.
+10. Record the generated asset reference and local file location.
+
+Do not invent MCP tool names, parameters, asset URLs or file paths. Use only the actual tools and outputs returned by Tripo3D MCP.
+
+## Generation order
+
+Generate assets incrementally:
+
+1. Infantry Pawn.
+2. Mounted Knight and Warhorse.
+3. King.
+4. Queen.
+5. Bishop.
+6. Rook.
+7. Additional environment and battlefield assets.
+
+Generate White and Black material variants wherever possible without unnecessarily regenerating identical geometry.
+
+## Animation compatibility
+
+Tripo3D-generated models may not automatically contain animation rigs.
+
+Inspect each generated model and determine whether it supports skeletal animation.
+
+If it does not:
+- Prepare it for compatible humanoid rigging.
+- Use Mixamo or another suitable animation pipeline.
+- Retarget compatible animation clips.
+- Handle the horse with a separate rigging and animation workflow.
+
+Never assume that a generated model is automatically animation-ready.
+
+## Important execution rules
+
+- Generate one test pawn first.
+- Verify the complete model-generation and retrieval workflow.
+- Verify that it renders inside the game.
+- Test rigging and animation compatibility.
+- Only then generate the remaining character models.
+- Avoid unnecessary duplicate generations.
+- Keep a manifest of every generated asset.
+- Never replace a working asset without a reason.
+
+The final game must use the actual generated Tripo3D assets, not permanent primitive placeholders.
+</pasted_content id="a63e">
+
+
+=====BLOCK=====
+
+This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+<system-reminder>
+<tools-used-before-summary>Bash, Read, ToolSearch, Write, mcp__gmi__estimate_generation, mcp__gmi__get_account_summary, mcp__gmi__get_model, mcp__gmi__search_models, mcp__gmi__submit_generation, mcp__tripo__tripo_export_model, mcp__tripo__tripo_get_model_asset, mcp__tripo__tripo_get_model_export, mcp__tripo__tripo_get_model_task, mcp__tripo__tripo_text_to_model</tools-used-before-summary>
+</system-reminder>
+Summary:
+1. Primary Request and Intent:
+   The user provided a single large task brief (two pasted_content blocks with the same id `a63e`) asking me to act as a senior game developer, 3D gameplay engineer, technical artist, animation engineer, and UI/UX designer and build a complete browser-based 3D chess game called **WAR OF KINGS** from an empty directory `F:\Chess`.
+
+   Core product requirements:
+   - Realistic medieval-warfare 3D chess game; classic chess rules unchanged; chess.js is the authoritative rules engine.
+   - Six unit classes: Pawn/Infantry, Knight/Mounted Cavalry, Bishop/Battle Cleric, Rook/Siege Guardian, Queen/Royal Commander, King/Royal Champion. Same base model can be reused with White/Black material variants; do not generate 32 unique models.
+   - Each move physically travels across the battlefield; each capture plays a cinematic combat sequence (approach, attack, hit, death, attacker settles on destination, defender removed); checkmate triggers a royal-defeat cinematic. Animations must never change the chess result.
+   - Full chess functionality: 8×8 board, two-player local play, selection and legal-move highlighting, click-to-move, optional drag-and-drop, full legal movement, check/checkmate, stalemate, castling both sides, en passant, promotion, draw detection, move history, restart, undo, turn indicators, captured-piece display, game-over/victory screens.
+   - Suggested stack: React, TypeScript, Vite, Three.js, React Three Fiber, Drei, chess.js, Zustand, GLTFLoader, Web Audio API.
+   - Battlefield environment: large stone 8×8 board, castle ruins, walls, broken pillars, banners, scattered weapons, debris, fog, dust, atmospheric lighting, distant structures. Board must remain the focus.
+   - Three camera modes: Board View, Combat View (capture), Victory View (checkmate), with smooth transitions, rotation/zoom limits.
+   - Animation state machine: Idle, Walking, Running, Attack, Hit reaction, Death, Victory, Special ability, using AnimationMixer/clips where applicable. Suggested timing: normal move 0.5–0.9s, cavalry 0.7–1.2s, capture 1.5–3s, checkmate 3–5s.
+   - Premium UI: dark stone/brushed metal, muted gold, ivory typography, minimal clutter; main menu (Play, How to Play, Settings, Credits), in-game HUD (turn, captured pieces, move history, undo, restart, settings, camera controls, sound controls), selection highlights, CHECK notification, checkmate sequence, victory screen.
+   - Performance target 60 FPS on reasonable desktop hardware; model reuse/instancing, texture compression, efficient shadows, lazy/preloading, cleanup/disposal, adaptive quality.
+   - Audio must be original, licensed, or royalty-free; positional audio where practical; do not use copyrighted music without permission.
+   - Development phases 1–7: Foundation → Character Integration → Movement Animations → Combat System → Battlefield/Visual Polish → UI/Complete Chess → Final Polish/Submission. Test after each phase. Build actual functionality, not mockups.
+   - MVP priority order: chess rules → realistic 3D board → six classes → movement animations → cinematic captures → checkmate cinematic → environment → premium UI → sound → extra VFX.
+   - Testing requirements include all piece movements, castling, en passant, promotion to all four pieces, check, checkmate, stalemate, draws, undo after normal/capture, restart, rapid clicks during combat, turn switching after combat, refresh/asset-load errors.
+   - Development rules: no code-generated final 3D character models; final characters must be generated separately via Tripo3D; placeholders only temporary; keep architecture modular; do not hardcode chess movement independently of chess.js; never let animations change chess outcome; no generic placeholder combat as final; avoid cartoon visuals and excessive magic; keep game playable throughout; do not claim features complete unless tested; do not silently skip difficult requirements; keep browser-based and easy to run; maintain a clear list of missing assets/unfinished features.
+   - Submission preparation: playable demo, screenshots, gameplay video, Tripo3D asset-generation evidence, project documentation, Devpost materials.
+
+   Tripo3D section requirements (strict):
+   - All 3D models must be generated through the connected Tripo3D MCP tools; do not ask the user to manually generate models on the Tripo website.
+   - Discover and use actual Tripo MCP tools; do not invent tool names, parameters, asset URLs, or paths.
+   - Workflow: discover tools → identify capabilities/formats → generate each character separately with its dedicated prompt → wait for completion → retrieve asset → download/integrate → verify loads in Three.js → check scale/orientation/materials/geometry → prepare rigging/animation → record asset reference and local location.
+   - Generation order: (1) Infantry Pawn, (2) Mounted Knight and Warhorse, (3) King, (4) Queen, (5) Bishop, (6) Rook, (7) environment/battlefield extras if budget/time allow.
+   - Generate White/Black material variants wherever possible without unnecessarily regenerating identical geometry.
+   - Generate one test pawn first; verify complete generation/retrieval workflow, rendering inside the game, and rigging/animation compatibility; only then generate remaining characters.
+   - Tripo models may not include rigs/animations; inspect each, prepare humanoid rigging/Mixamo/retargeting if needed, handle horse separately, never assume animation-ready.
+   - Keep a manifest of every generated asset; never replace a working asset without reason; final game must use actual generated Tripo3D assets, not permanent primitive placeholders.
+   - Exact Tripo prompts were provided for Model 01 Infantry Pawn, Model 02 Mounted Knight, Model 03 Bishop, Model 04 Rook, Model 05 Queen, Model 06 King, plus optional assets (warhorse without rider, sword, shield, lance, staff, war hammer, greatsword, queen sword, castle gate, debris, broken pillars, banners).
+
+   GMI Cloud image section requirements (strict):
+   - GMI Cloud is for image generation only.
+   - **Total image-generation expenditure must NEVER exceed $10. This is a strict budget limit.**
+   - Check available model pricing and estimate cost before generating any image. Do not generate unnecessarily or regenerate just to experiment with styles.
+   - Proposed maximum allocation: battlefield concept art $2.50; character design references $3.00; cover/promotional art $2.00; UI/VFX references $1.00; emergency reserve $1.50. These are caps, not assumed API prices.
+   - Exact prompts provided for IMAGE 01 Main Battlefield, IMAGE 02 White Army, IMAGE 03 Black Army, IMAGE 04 Game Key Art.
+   - GMI images may be used as visual references, promotional art, menus, loading screens, or UI assets; do not use generated 2D character art as a replacement for actual Tripo3D models.
+
+   Final expectation: it should feel like a premium medieval strategy game, remain genuine fully playable chess underneath, and “Do not build chess with 3D pieces. Build a medieval war that follows the rules of chess.”
+
+2. Key Technical Concepts:
+   - React 19 + TypeScript + Three.js + React Three Fiber + Drei + chess.js + Zustand.
+   - No local Vite/TypeScript dev dependencies installed because auto-mode classifier denied `npm install -D vite @vitejs/plugin-react typescript @types/react @types/react-dom @types/three vitest`. Do not retry or circumvent that denied install. Runtime dependencies installed successfully.
+   - Available local/global tools: Node v22.16.0, npm 10.9.2; global esbuild at `C:/Users/User/AppData/Roaming/npm/node_modules/netlify-cli/node_modules/@esbuild/win32-x64/esbuild.exe`; global TypeScript 5.9.3 at `.../netlify-cli/node_modules/typescript/bin/tsc`; global Puppeteer at `npm root -g` (`C:/Users/User/AppData/Roaming/npm/node_modules/puppeteer`); Chrome at `C:/Program Files/Google/Chrome/Application/chrome.exe`; global `serve` 14.2.4 works. Global `parcel` is broken (module loader error), so do not rely on it.
+   - Planned build pipeline: custom `scripts/build.mjs` and `scripts/dev.mjs` using the global esbuild binary/JS API, bundling `src/main.tsx` to `dist/assets/app.js` + CSS, copying `public/` and `index.html` to `dist/`. `scripts/serve.mjs` serves `dist` for previews/screenshots.
+   - Tests planned with Node built-in test runner and type stripping: `node --experimental-strip-types --test tests/*.test.ts`. Use explicit `.ts` extensions in relative imports, `import type` for types, and avoid TS enums/namespaces/parameter properties.
+   - chess.js API verified: `moves({ square, verbose:true })`, `move({from,to,promotion})`, `undo()`, `history({verbose:true})`, `board()`, `get()`, `turn()`, `fen()`, `inCheck()`, `isCheckmate()`, `isStalemate()`, `isDraw()`, `isThreefoldRepetition()`, `isInsufficientMaterial()`, `isDrawByFiftyMoves()`, `isGameOver()`.
+   - Board coordinate system: a1 → `(-3.5, 0, +3.5)`; files a–h → x = file − 3.5; ranks 1–8 → z = 3.5 − rankIndex. White at +z faces −z; Black at −z faces +z. Model local forward is assumed +Z; base heading White = π, Black = 0.
+   - Engine-authoritative animation architecture: chess.js state updates immediately on a legal move; an `activeSequence` locks input and drives visuals; UI `displayTurn` shows the mover during the sequence and switches to the engine’s new turn when `completeSequence` runs. Piece rendering must hide the engine’s moved piece at destination (and castling rook destination, and losing king in checkmate) while `BattleDirector` renders animated attacker/defender/secondary/king/projectile. On completion the regular engine-rendered pieces appear at final positions.
+   - Pure battle timeline via `buildSequence()` and `evaluateSequence(seq, t)`, with approach/strike/impact/death/settle/royal phases, cues (sound/effect), L-shaped knight path, bishop ranged projectile, checkmate royal-defeat phase.
+   - Tripo GLBs are static single-mesh, no skins/animations, meshopt-compressed (`EXT_meshopt_compression`). Loader must call `loader.setMeshoptDecoder(MeshoptDecoder)` using `three/examples/jsm/libs/meshopt_decoder.module.js`. Models normalized bottom-center; pawn is 1.0 unit tall.
+   - Procedural whole-body animation on static GLBs is the current fallback plan; optional baked-animation clip support can be added if Tripo rig/retarget succeeds.
+   - Web Audio API procedural synthesis planned for all sound/music (original, no copyright risk).
+
+3. Files and Code Sections:
+   - `F:\Chess\package.json`
+     - Created by `npm init -y`, then runtime deps installed. Currently still default scripts (`"test": "echo ..."`) and has no devDependencies. Dependencies: `@fontsource/cinzel ^5.3.1`, `@fontsource/cormorant-garamond ^5.3.1`, `@react-three/drei ^10.7.9`, `@react-three/fiber ^9.8.2`, `chess.js ^1.4.0`, `react ^19.3.1`, `react-dom ^19.3.1`, `three ^0.188.0`, `zustand ^5.1.1`. Needs scripts rewritten for esbuild build/dev/preview/test.
+   - `F:\Chess\public\assets\images\key-art.jpg`
+     - GMI-generated key art, 715 KB, 1536×1024, downloaded from GMI output URL. Looks premium: armored king left, queen right, chessboard battlefield, castle ruins, dramatic sky.
+     - GMI request_id: `9ac0883e-9b3d-46f0-9f90-6fa51860e8ac`; model `gpt-image-2.5-sunburst-generate`; estimated/charged list price `$0.04191`; parameters size `1536x1024`, quality `high`, output_format `jpeg`, output_compression `88`. Total image spend so far about $0.04 of $10.
+   - `F:\Chess\public\assets\models\white\pawn.glb`
+     - Tripo pawn GLB, 2.5 MB. Tripo generation task id `01a2a3d4-1d75-7495-898e-7aaf372ae00b`, model id `01a2a3d5-2897-7d82-8a28-4a3414cc531e`, idempotency key `wok-pawn-test-v1`, family `smart_mesh`, model version `Nexus-v2.0-20260801`, texture true, pbr true, face_limit 12000, texture_quality standard. Export task id `01a2a3d6-6348-7f05-8b9a-4153d9cd1450`, export id `01a2a3d6-cd1c-73ad-b99b-033791f87c9b`, export idempotency key `wok-pawn-glb-v1`.
+     - Structure: 1 mesh, 1 node, 1 material, 3 images, no animations, no skins, extensions `KHR_mesh_quantization`, `EXT_meshopt_compression`.
+     - Browser harness verified: size `[0.568, 1, 0.398]`, center `[0, 0.5, 0]`, meshes 1, animations [].
+     - Render screenshot at `F:\Chess\docs\asset-previews\pawn-render.png` shows a realistic armored medieval infantryman with sword and shield.
+   - `F:\Chess\public\assets\models\white\knight.glb` — NOT yet downloaded. Knight generation was submitted and is pending. Task id `01a2a3db-5c8c-7200-a388-b6c446ca46ee`, idempotency key `wok-knight-v1`, family `smart_mesh`, model version `Nexus-v2.0-20260801`, texture true, pbr true, face_limit 16000, submitted 2026-12-23T17:03:12Z. Must poll `mcp__tripo__tripo_get_model_task`, then export/download.
+   - `F:\Chess\scripts\model-harness.ts`
+     - Three.js browser harness: creates WebGLRenderer, scene, hemisphere + directional light, ground, loads GLB with `GLTFLoader` and `loader.setMeshoptDecoder(MeshoptDecoder)`, centers model bottom at y=0, frames camera by height, sets `window.__MODEL_READY`, `window.__MODEL_ERROR`, `window.__MODEL_INFO`.
+     - Bundled to `public/__harness.js` with global esbuild (`--bundle --format=esm`). These harness files (`public/__harness.html`, `public/__harness.js`, `scripts/model-harness.ts`) are temporary and can be removed later.
+   - `F:\Chess\scripts\serve.mjs`
+     - Minimal static server: `node scripts/serve.mjs <root> <port>`. MIME map, safe path check, SPA fallback for extensionless paths, no-cache. Currently running in background on port 4317 (task `btqbrerrw`) serving `public`.
+   - `F:\Chess\scripts\shot.cjs`
+     - Puppeteer screenshot script using global puppeteer + system Chrome headless with SwiftShader WebGL flags. Takes URL, output path, ready flag, error flag. Logs console/page errors, request failures, HTTP >=400. Usage used: `node scripts/shot.cjs 'http://127.0.0.1:4317/__harness.html' 'docs/asset-previews/pawn-render.png'`.
+   - `F:\Chess\src\game\types.ts`
+     - Shared types and constants: `PieceType` (`p|n|b|r|q|k`), `PieceColor` (`w|b`), `PromotionPiece` (`q|r|b|n`), `PieceOnBoard`, `MoveInfo`, `GameOverReason`, `GameStatus`, `CapturedSummary`, `MoveRequest`, `NoticeKind`, `Notice`, `GamePhase` (`menu|playing|gameover`), `CameraView` (`menu|board|combat|victory`), `CameraPreset` (`default|tactical|dramatic`), `GraphicsQuality`, `GameSettings`.
+     - `MoveInfo` fields: from, to, color, piece, captured?, capturedSquare?, promotion?, flags, san, before, after, rookFrom?, rookTo?, isCapture, isEnPassant, isCastle, isPromotion, givesCheck, givesCheckmate.
+     - `GameStatus`: turn, inCheck, checkSquare, isCheckmate, isStalemate, isDraw, isGameOver, drawReason, reason, winner, kingSquare `{w,b}`.
+     - Constants: `PIECE_NAMES`, `PIECE_FULL_NAMES`, `PIECE_VALUES`, `PIECE_GLYPHS`, `PIECE_LORE`, `INITIAL_COUNTS`.
+   - `F:\Chess\src\utils\boardCoordinates.ts`
+     - `FILES`, `RANKS`, `BOARD_TOP=0`, `SQUARE_SIZE=1`; `isSquareName`, `fileIndex`, `rankIndex`, `squareToWorld(square,y=0)`, `squareToBoardPoint`, `boardPointToWorld`, `worldToSquare`, `isDarkSquare`, `isLightSquare`, `baseHeading(color)` (white π, black 0), `headingToward(from,to) = atan2(dx,dz)`, `pointDistance`, `lerpPoint`, `knightPath(from,to)` (returns `[from, corner, to]` with 2+1 L-shape), `samplePolyline(points,t)`, `squareColorForIndex`.
+   - `F:\Chess\src\game\chessEngine.ts`
+     - Wraps chess.js as sole rules source. Exports `EngineMove`, `EngineMoveRequest`, `createChess`, `oppositeColor`, `getLegalMoves`, `getLegalTargets`, `needsPromotion`, `findLegalMove`, `applyMove` (validates first, returns null on illegal), `toMoveInfo`, `getPieces`, `getKingSquare`, `getStatus`, `getHistory`, `getLastMove`, `getCaptured`, `sortCaptured`, `materialScore`, `getFen`, `getTurn`, `undoMove`, `isPromotionPiece`.
+     - `toMoveInfo` derives rook squares for castling (`h1→f1`, `a1→d1`, `h8→f8`, `a8→d8`), en passant captured square (`to[0] + (white?'5':'4')`), check flags from SAN `+`/`#`.
+     - `getStatus` prioritizes checkmate, stalemate, then draw reasons: insufficient material, threefold repetition, fifty-move rule, generic draw. Winner is opposite side to move on checkmate.
+     - `getCaptured` derives captures from verbose history so promotions never count as captures; `materialScore` uses q=9,r=5,b=3,n=3,p=1.
+   - `F:\Chess\src\game\sequence.ts`
+     - Pure animation timeline builder/evaluator. Exports `SequenceKind` (`move|capture|checkmate`), `SequencePath` (`line|knight|ranged`), `EffectKind`, `SoundName`, `SequenceCue`, `SequencePhases`, `BattleSequence`, `BuildSequenceOptions`, `Pose`, `SequenceFrame`, `buildSequence(move, options)`, `evaluateSequence(seq, time)`, `getStrikePosition(seq)`.
+     - Durations: move per piece p=.55,n=.9,b=.78,r=.88,q=.72,k=.98; capture approach p=.4,n=.58,b=.38,r=.5,q=.42,k=.46; strike p=.2,n=.26,b=.48,r=.32,q=.26,k=.32; death p=.5,n=.68,b=.62,r=.78,q=.78,k=.85; settle p=.34,n=.46,b=.4,r=.5,q=.4,k=.44; finish hold .22; fade .28.
+     - `buildSequence` sets phases, cues, camera, attacker/defender/secondary/checkmate data. Capture camera mode `combat`, focus 58% along from→to. Checkmate extends with `royalStart = actionEnd + .12`, `royalFallAt = royalStart + .55`, `royalEnd = royalFallAt + .95`, `duration = royalEnd + .45`; cues check/royal/defeat/heavy/victory; `checkmate` loser/winner/kingSquare/kingPos.
+     - Capture cues vary by attacker: bishop = holy cast + holy impact + soft clash; rook = shockwave + heavy; queen = slash + sparks + clash; king = slash + shockwave + heavy; knight = slash + sparks + clash + soft heavy; pawn = sparks + clash; all add dust, death sound, and optional check cue.
+     - `evaluateSequence` returns poses for attacker, defender, secondary rook, checkmate king, bishop projectile, `cameraPhase` (`action|royal|done`), `finished`. Knight quiet moves follow the exact L path with hop; knight captures use [from, L-corner, stage]; defender faces attacker and topples backward (`rotX` to −π/2) then fades; bishop fires an arcing orb during strike; checkmate king staggers then falls backward during royal phase and stays fallen.
+   - `F:\Chess\src\game\gameState.ts`
+     - Zustand store `useGameStore` plus helpers `DEFAULT_SETTINGS`, `drawReasonLabel`, `victoryHeadline`, `displayTurn`, `isInputLocked`, `PendingPromotion`, `GameStore`.
+     - State: `chess` (Chess instance), `revision`, `phase`, `selected`, `legalTargets`, `pendingPromotion`, `lastMove`, `history`, `status`, `captured`, `activeSequence`, `showVictory`, `notice`, `settings`, `cameraView`, `cameraPreset`, `cameraFocus`, `cameraNonce`.
+     - Actions: `startGame` (chess.reset, phase playing, camera board, preset default), `restart` (same), `returnToMenu` (phase menu, camera menu, keeps current board position), `selectSquare`, `attemptMove`, `choosePromotion`, `cancelPromotion`, `completeSequence`, `undo`, `clearNotice`, `setSetting`, `setCameraView`, `setCameraPreset`.
+     - `attemptMove`: guards lock; checks piece/turn; if promotion needed and no promotion piece, sets `pendingPromotion` and returns `'promotion'`; validates via `findLegalMove`; applies via `applyMove`; updates history/status/captured; calls `buildSequence(moveInfo, {check, checkmate, checkSquare, checkmateKingSquare})`; sets activeSequence, clears selection, sets CHECK or PROMOTION notice, switches camera to `combat` when sequence camera mode is combat.
+     - `completeSequence(id)`: ignores stale ids; clears activeSequence; if game over sets `phase='gameover'`, `showVictory=true`; checkmate sets notice CHECKMATE, `cameraView='victory'`, `cameraFocus` to losing king square; stalemate/draw sets notice and board camera; otherwise returns camera to board.
+     - `undo`: disallowed during activeSequence/pendingPromotion; calls chess.undo, re-derives state, phase playing, clears victory/notice, camera board.
+     - Settings persist under `war-of-kings-settings-v1` in localStorage with try/catch guards.
+   - No tests, UI, 3D components, build scripts, README, asset manifest, or audio modules have been created yet.
+
+4. Errors and fixes:
+   - Initial Bash command combining version/browser checks with `npx playwright --version` was denied by the Claude Code auto-mode classifier. I did not retry it; I used separate safe checks and found Chrome directly.
+   - `npm install -D vite @vitejs/plugin-react typescript @types/react @types/react-dom @types/three vitest` was denied by the auto-mode classifier. This must not be retried or circumvented. Workaround: use globally installed esbuild, TypeScript, and Puppeteer; Parcel global was tested but is broken (`node:internal/modules/cjs/loader` error), so esbuild is the planned bundler. If Vite is strictly required later, user approval is needed.
+   - Tripo pawn preview image URL returned HTTP 403; skipped preview, export GLB succeeded and rendered correctly.
+   - First harness test failed with `EADDRINUSE` on port 4173. Investigation showed an existing node process PID 10500 (not started by me) serving port 4173 and returning HTML for every path (including `/__harness.js` and `/assets/models/white/pawn.glb`, both 912 bytes text/html), so the real JS/GLB never loaded and the model-ready wait timed out. Fixed by starting my own `scripts/serve.mjs public 4317` and using `http://127.0.0.1:4317/__harness.html`; harness then reported `ready: true`. Do not kill PID 10500 unless user asks; port 4317 background server task is `btqbrerrw`.
+   - `shot.cjs` was patched to log HTTP >=400 responses; only `favicon.ico` 404 appears.
+   - Global `parcel --version` failed; not used.
+   - No user feedback/corrections have been received beyond the original brief.
+
+5. Problem Solving:
+   - Confirmed GMI account state: `balance_usd` `"0.00"`, `promotion_credit_usd` `"207.87"`; usage note says LLM token usage undetermined, but image generation succeeded. GMI model search showed `gpt-image-2.5-sunburst-generate` at list price 13250 micro-USD (~$0.01325) per image; high 1536×1024 estimate was `$0.04191`; key art generation succeeded at that cost. Total image spend so far ≈ $0.04, leaving ≈ $9.96 of the strict $10 cap.
+   - Confirmed Tripo smart_mesh generation + export + download + Three.js meshopt rendering pipeline works end to end for the pawn. Pawn has no rig/animations, so either use procedural whole-body animation on the static GLB or attempt Tripo rig/retarget later. The Tripo MCP tools loaded: `tripo_text_to_model`, `tripo_get_model_task`, `tripo_export_model`, `tripo_get_model_export`, `tripo_get_model_asset`, `tripo_rig_model`, `tripo_retarget_model`, `tripo_text_to_motion`, `tripo_list_motion_presets`, `tripo_list_model_exports`; GMI tools loaded: `get_account_summary`, `search_models`, `get_model`, `estimate_generation`, `submit_generation`, `get_generation`, `list_generations`.
+   - Verified pawn GLB through headless Chrome screenshot; pawn is realistic, single isolated subject, no background/text, suitable as game asset.
+   - Designed architecture to avoid animations altering chess outcomes: engine moves immediately, animation sequence is display-only, input locked during sequence, attacker/defender ghosts rendered by director, and regular pieces reappear at final squares after sequence.
+   - Need to keep GMI budget accounting in a manifest/docs, and keep asset manifest mapping piece type/color → GLB path, with white/black copies (same generated geometry, runtime dark material variant for Black) and fallback placeholders only if assets missing.
+   - Need to handle camera rig carefully with OrbitControls: board view user orbit/zoom, cinematic combat/victory auto camera, save/restore board pose, optional cinematics setting, slow menu orbit behind menu overlay. CameraView state in store drives it.
+   - Need to build main menu, HUD, modals, victory overlay, responsive CSS, audio synthesis, environment, effects, loading/progress, and final docs/screenshots/video/asset manifest.
+
+6. All user messages:
+   - One real user message: the two pasted_content blocks (`id="a63e"`) containing the full “WAR OF KINGS — Complete Game Development Master Prompt” (tagline “Every Move Is a Battle. Every Piece Is a Warrior.”; project type cinematic 3D chess game; realistic medieval warfare; classic chess; Tripo3D assets; GMI Cloud images max $10; Astra 6.3; browser 3D; recommended React/TypeScript/Three.js/R3F/Drei/chess.js; sections 1–16 and final expectation) and section “# 5. TRIPO3D MCP — AI 3D ASSET GENERATION” with strict workflow, generation order, animation compatibility, and execution rules.
+   - Security/constraint instructions from the user that must remain in force verbatim in substance: “All 3D models must be generated using the connected Tripo3D MCP tools. Do not ask me to manually generate models through the Tripo3D website. The coding agent must discover and use the available Tripo3D MCP tools to generate the assets directly.” “Do not invent MCP tool names, parameters, asset URLs or file paths. Use only the actual tools and outputs returned by Tripo3D MCP.” “The total image-generation expenditure must NEVER exceed $10. This is a strict budget limit. Before generating any image, check the available model pricing and estimate the cost. Do not generate images unnecessarily.” “Use GMI Cloud for image generation only, respecting the $10 budget. Never exceed the image-generation budget.” “Do not generate 3D models through code. All final character models will be generated separately using Tripo3D.” “Use placeholder models until the actual GLB files are available.” “Do not use copyrighted music without permission.” “The final game must use the actual generated Tripo3D assets, not permanent primitive placeholders.” “Do not claim a feature is complete unless it has been tested.” “Do not silently skip difficult requirements.”
+   - Current compaction/summary request is the only other user-role instruction; no additional feature feedback was provided.
+
+7. Pending Tasks:
+   - Poll the pending Tripo knight task (`01a2a3db-5c8c-7200-a388-b6c446ca46ee`); on success, export GLB, download to `public/assets/models/white/knight.glb`, copy to black variant, inspect/render, then generate King, Queen, Bishop, Rook (and optionally environment assets) one at a time, serialized per Tripo plan concurrency. Keep manifest/docs of task IDs, model IDs, export IDs, local files.
+   - Possibly test Tripo rigging/retargeting on the pawn (and humanoids) if time/credits permit; otherwise implement procedural whole-body animation and document the limitation/alternative.
+   - Generate remaining GMI images only as needed within budget, especially battlefield/loading/menu background and maybe White/Black army reference images, checking estimates first and logging every cost; total must stay under $10.
+   - Create asset manifest and copy generated GLBs into both `white/` and `black/` directories; implement team material tinting, GLB loading with MeshoptDecoder, scale/orientation normalization, fallback placeholders, and optional baked-clip support.
+   - Write and run tests for chessEngine, sequence, gameState, board coordinates (Node `--experimental-strip-types --test`), covering all required scenarios including rapid-click lock, undo, promotion, castling, en passant, checkmate, stalemate, draws, and animation/state synchronization.
+   - Implement build scripts (`scripts/build.mjs`, `scripts/dev.mjs`) using global esbuild, update package.json scripts, add `index.html`, `src/main.tsx`, `src/App.tsx`, styles.
+   - Implement 3D scene/components: board, tile materials, highlights/labels, environment (ruins, pillars, banners, debris, fog, dust, sky, lighting), GLB piece rendering, selection/legal targets, PieceLayer hiding animated pieces, BattleDirector, effects (sparks, slash, holy projectile, shockwave, dust, hoof, royal, promote, check), CameraRig with board/combat/victory/menu modes and controls.
+   - Implement audio manager with synthesized ambience, footsteps, horse, sword swing, clashes, heavy impacts, holy projectile, death, check, victory/defeat music, volume controls.
+   - Implement full premium UI: main menu with key art and live/animated background, How to Play, Settings, Credits, loading screen, turn indicator, captured display, move history, undo/restart/menu, camera controls, sound controls, promotion chooser, CHECK banner, checkmate cinematic state, victory/draw screen, responsive/mobile layout, accessibility basics.
+   - Verify build, browser screenshot/playthrough, all tests, performance, and error handling; produce README/docs, screenshots, gameplay video, Tripo3D evidence, GMI cost manifest, Devpost materials; maintain explicit missing-assets/unfinished-features list.
+
+8. Current Work:
+   Immediately before this summary, I had just written `F:\Chess\src\game\gameState.ts` (Zustand store), completing the initial pure game-core files (`types.ts`, `boardCoordinates.ts`, `chessEngine.ts`, `sequence.ts`, `gameState.ts`). No tests have been written or run yet. The last completed tool action was creating `src/game/gameState.ts`; the previous assistant text was “Now the state store that ties chess.js to selection, promotion, undo, restart, capture summaries, the battle sequence, and camera/notice state.”
+   The Tripo knight generation was submitted and is still pending at the time of summary; no poll/export has been done for it yet. The GMI key art and Tripo pawn GLB are downloaded and verified. A background static server (`node scripts/serve.mjs public 4317`, task `btqbrerrw`) may still be running; the harness files and `public/__harness.js` are temporary.
+
+9. Optional Next Step:
+   Continue directly from the just-written core: (a) poll the pending knight task and export/download the GLB if successful; (b) create `tests/` for chessEngine, sequence, gameState, and board coordinates and run them with `node --experimental-strip-types --test tests/*.test.ts`; (c) then write the esbuild build/dev scripts and begin the React/Three.js application (board, piece loading, BattleDirector, UI). This is directly in line with the user’s instruction: “Build Phase 1 first and verify that chess works correctly” and “After each phase, run the application, test it and fix errors before continuing. Do not stop after writing a plan. Start building the actual game.” The immediately preceding work was the game-state store; the next action should be testing the core and polling the knight asset, not starting unrelated tasks.
+
+If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: C:\Users\User\.claude\projects\F--Chess\212272ba-fa8a-4901-af69-55f85ac850c6.jsonl
+Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+
+The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
+
+=====BLOCK=====
+
+This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+<system-reminder>
+<tools-used-before-summary>Bash, Read, ToolSearch, Write, mcp__gmi__estimate_generation, mcp__gmi__get_account_summary, mcp__gmi__get_model, mcp__gmi__search_models, mcp__gmi__submit_generation, mcp__tripo__tripo_export_model, mcp__tripo__tripo_get_model_asset, mcp__tripo__tripo_get_model_export, mcp__tripo__tripo_get_model_task, mcp__tripo__tripo_text_to_model</tools-used-before-summary>
+</system-reminder>
+Summary:
+1. Primary Request and Intent:
+   The user provided a single large task brief (two pasted_content blocks with the same id `a63e`) asking me to act as a senior game developer, 3D gameplay engineer, technical artist, animation engineer, and UI/UX designer and build a complete browser-based 3D chess game called **WAR OF KINGS** from an empty directory `F:\Chess`.
+
+   Core product requirements:
+   - Realistic medieval-warfare 3D chess game; classic chess rules unchanged; chess.js is the authoritative rules engine.
+   - Six unit classes: Pawn/Infantry, Knight/Mounted Cavalry, Bishop/Battle Cleric, Rook/Siege Guardian, Queen/Royal Commander, King/Royal Champion. Same base model can be reused with White/Black material variants; do not generate 32 unique models.
+   - Each move physically travels across the battlefield; each capture plays a cinematic combat sequence (approach, attack, hit, death, attacker settles on destination, defender removed); checkmate triggers a royal-defeat cinematic. Animations must never change the chess result.
+   - Full chess functionality: 8×8 board, two-player local play, selection and legal-move highlighting, click-to-move, optional drag-and-drop, full legal movement, check/checkmate, stalemate, castling both sides, en passant, promotion, draw detection, move history, restart, undo, turn indicators, captured-piece display, game-over/victory screens.
+   - Suggested stack: React, TypeScript, Vite, Three.js, React Three Fiber, Drei, chess.js, Zustand, GLTFLoader, Web Audio API.
+   - Battlefield environment: large stone 8×8 board, castle ruins, walls, broken pillars, banners, scattered weapons, debris, fog, dust, atmospheric lighting, distant structures. Board must remain the focus.
+   - Three camera modes: Board View, Combat View (capture), Victory View (checkmate), with smooth transitions, rotation/zoom limits.
+   - Animation state machine: Idle, Walking, Running, Attack, Hit reaction, Death, Victory, Special ability, using AnimationMixer/clips where applicable. Suggested timing: normal move 0.5–0.9s, cavalry 0.7–1.2s, capture 1.5–3s, checkmate 3–5s.
+   - Premium UI: dark stone/brushed metal, muted gold, ivory typography, minimal clutter; main menu (Play, How to Play, Settings, Credits), in-game HUD (turn, captured pieces, move history, undo, restart, settings, camera controls, sound controls), selection highlights, CHECK notification, checkmate sequence, victory screen.
+   - Performance target 60 FPS on reasonable desktop hardware; model reuse/instancing, texture compression, efficient shadows, lazy/preloading, cleanup/disposal, adaptive quality.
+   - Audio must be original, licensed, or royalty-free; positional audio where practical; do not use copyrighted music without permission.
+   - Development phases 1–7: Foundation → Character Integration → Movement Animations → Combat System → Battlefield/Visual Polish → UI/Complete Chess → Final Polish/Submission. Test after each phase. Build actual functionality, not mockups.
+   - MVP priority order: chess rules → realistic 3D board → six classes → movement animations → cinematic captures → checkmate cinematic → environment → premium UI → sound → extra VFX.
+   - Testing requirements include all piece movements, castling, en passant, promotion to all four pieces, check, checkmate, stalemate, draws, undo after normal/capture, restart, rapid clicks during combat, turn switching after combat, refresh/asset-load errors.
+   - Development rules: no code-generated final 3D character models; final characters must be generated separately via Tripo3D; placeholders only temporary; keep architecture modular; do not hardcode chess movement independently of chess.js; never let animations change chess outcome; no generic placeholder combat as final; avoid cartoon visuals and excessive magic; keep game playable throughout; do not claim features complete unless tested; do not silently skip difficult requirements; keep browser-based and easy to run; maintain a clear list of missing assets/unfinished features.
+   - Submission preparation: playable demo, screenshots, gameplay video, Tripo3D asset-generation evidence, project documentation, Devpost materials.
+
+   Tripo3D section requirements (strict):
+   - All 3D models must be generated through the connected Tripo3D MCP tools; do not ask the user to manually generate models on the Tripo website.
+   - Discover and use actual Tripo MCP tools; do not invent tool names, parameters, asset URLs, or paths.
+   - Workflow: discover tools → identify capabilities/formats → generate each character separately with its dedicated prompt → wait for completion → retrieve asset → download/integrate → verify loads in Three.js → check scale/orientation/materials/geometry → prepare rigging/animation → record asset reference and local location.
+   - Generation order: (1) Infantry Pawn, (2) Mounted Knight and Warhorse, (3) King, (4) Queen, (5) Bishop, (6) Rook, (7) environment/battlefield extras if budget/time allow.
+   - Generate White/Black material variants wherever possible without unnecessarily regenerating identical geometry.
+   - Generate one test pawn first; verify complete generation/retrieval workflow, rendering inside the game, and rigging/animation compatibility; only then generate remaining characters.
+   - Tripo models may not include rigs/animations; inspect each, prepare humanoid rigging/Mixamo/retargeting if needed, handle horse separately, never assume animation-ready.
+   - Keep a manifest of every generated asset; never replace a working asset without reason; final game must use actual generated Tripo3D assets, not permanent primitive placeholders.
+   - Exact Tripo prompts were provided for Model 01 Infantry Pawn, Model 02 Mounted Knight, Model 03 Bishop, Model 04 Rook, Model 05 Queen, Model 06 King, plus optional assets (warhorse without rider, sword, shield, lance, staff, war hammer, greatsword, queen sword, castle gate, debris, broken pillars, banners).
+
+   GMI Cloud image section requirements (strict):
+   - GMI Cloud is for image generation only.
+   - **Total image-generation expenditure must NEVER exceed $10. This is a strict budget limit.**
+   - Check available model pricing and estimate cost before generating any image. Do not generate unnecessarily or regenerate just to experiment with styles.
+   - Proposed maximum allocation: battlefield concept art $2.50; character design references $3.00; cover/promotional art $2.00; UI/VFX references $1.00; emergency reserve $1.50. These are caps, not assumed API prices.
+   - Exact prompts provided for IMAGE 01 Main Battlefield, IMAGE 02 White Army, IMAGE 03 Black Army, IMAGE 04 Game Key Art.
+   - GMI images may be used as visual references, promotional art, menus, loading screens, or UI assets; do not use generated 2D character art as a replacement for actual Tripo3D models.
+
+   Final expectation: it should feel like a premium medieval strategy game, remain genuine fully playable chess underneath, and “Do not build chess with 3D pieces. Build a medieval war that follows the rules of chess.”
+
+2. Key Technical Concepts:
+   - React 19 + TypeScript + Three.js + React Three Fiber + Drei + chess.js + Zustand.
+   - No local Vite/TypeScript dev dependencies installed because auto-mode classifier denied `npm install -D vite @vitejs/plugin-react typescript @types/react @types/react-dom @types/three vitest`. Do not retry or circumvent that denied install. Runtime dependencies installed successfully.
+   - Available local/global tools: Node v22.16.0, npm 10.9.2; global esbuild at `C:/Users/User/AppData/Roaming/npm/node_modules/netlify-cli/node_modules/@esbuild/win32-x64/esbuild.exe`; global TypeScript 5.9.3 at `.../netlify-cli/node_modules/typescript/bin/tsc`; global Puppeteer at `npm root -g` (`C:/Users/User/AppData/Roaming/npm/node_modules/puppeteer`); Chrome at `C:/Program Files/Google/Chrome/Application/chrome.exe`; global `serve` 14.2.4 works. Global `parcel` is broken (module loader error), so do not rely on it.
+   - Planned build pipeline: custom `scripts/build.mjs` and `scripts/dev.mjs` using the global esbuild binary/JS API, bundling `src/main.tsx` to `dist/assets/app.js` + CSS, copying `public/` and `index.html` to `dist/`. `scripts/serve.mjs` serves `dist` for previews/screenshots.
+   - Tests planned with Node built-in test runner and type stripping: `node --experimental-strip-types --test tests/*.test.ts`. Use explicit `.ts` extensions in relative imports, `import type` for types, and avoid TS enums/namespaces/parameter properties.
+   - chess.js API verified: `moves({ square, verbose:true })`, `move({from,to,promotion})`, `undo()`, `history({verbose:true})`, `board()`, `get()`, `turn()`, `fen()`, `inCheck()`, `isCheckmate()`, `isStalemate()`, `isDraw()`, `isThreefoldRepetition()`, `isInsufficientMaterial()`, `isDrawByFiftyMoves()`, `isGameOver()`.
+   - Board coordinate system: a1 → `(-3.5, 0, +3.5)`; files a–h → x = file − 3.5; ranks 1–8 → z = 3.5 − rankIndex. White at +z faces −z; Black at −z faces +z. Model local forward is assumed +Z; base heading White = π, Black = 0.
+   - Engine-authoritative animation architecture: chess.js state updates immediately on a legal move; an `activeSequence` locks input and drives visuals; UI `displayTurn` shows the mover during the sequence and switches to the engine’s new turn when `completeSequence` runs. Piece rendering must hide the engine’s moved piece at destination (and castling rook destination, and losing king in checkmate) while `BattleDirector` renders animated attacker/defender/secondary/king/projectile. On completion the regular engine-rendered pieces appear at final positions.
+   - Pure battle timeline via `buildSequence()` and `evaluateSequence(seq, t)`, with approach/strike/impact/death/settle/royal phases, cues (sound/effect), L-shaped knight path, bishop ranged projectile, checkmate royal-defeat phase.
+   - Tripo GLBs are static single-mesh, no skins/animations, meshopt-compressed (`EXT_meshopt_compression`). Loader must call `loader.setMeshoptDecoder(MeshoptDecoder)` using `three/examples/jsm/libs/meshopt_decoder.module.js`. Models normalized bottom-center; pawn is 1.0 unit tall.
+   - Procedural whole-body animation on static GLBs is the current fallback plan; optional baked-animation clip support can be added if Tripo rig/retarget succeeds.
+   - Web Audio API procedural synthesis planned for all sound/music (original, no copyright risk).
+
+3. Files and Code Sections:
+   - `F:\Chess\package.json`
+     - Created by `npm init -y`, then runtime deps installed. Currently still default scripts (`"test": "echo ..."`) and has no devDependencies. Dependencies: `@fontsource/cinzel ^5.3.1`, `@fontsource/cormorant-garamond ^5.3.1`, `@react-three/drei ^10.7.9`, `@react-three/fiber ^9.8.2`, `chess.js ^1.4.0`, `react ^19.3.1`, `react-dom ^19.3.1`, `three ^0.188.0`, `zustand ^5.1.1`. Needs scripts rewritten for esbuild build/dev/preview/test.
+   - `F:\Chess\public\assets\images\key-art.jpg`
+     - GMI-generated key art, 715 KB, 1536×1024, downloaded from GMI output URL. Looks premium: armored king left, queen right, chessboard battlefield, castle ruins, dramatic sky.
+     - GMI request_id: `9ac0883e-9b3d-46f0-9f90-6fa51860e8ac`; model `gpt-image-2.5-sunburst-generate`; estimated/charged list price `$0.04191`; parameters size `1536x1024`, quality `high`, output_format `jpeg`, output_compression `88`. Total image spend so far about $0.04 of $10.
+   - `F:\Chess\public\assets\models\white\pawn.glb`
+     - Tripo pawn GLB, 2.5 MB. Tripo generation task id `01a2a3d4-1d75-7495-898e-7aaf372ae00b`, model id `01a2a3d5-2897-7d82-8a28-4a3414cc531e`, idempotency key `wok-pawn-test-v1`, family `smart_mesh`, model version `Nexus-v2.0-20260801`, texture true, pbr true, face_limit 12000, texture_quality standard. Export task id `01a2a3d6-6348-7f05-8b9a-4153d9cd1450`, export id `01a2a3d6-cd1c-73ad-b99b-033791f87c9b`, export idempotency key `wok-pawn-glb-v1`.
+     - Structure: 1 mesh, 1 node, 1 material, 3 images, no animations, no skins, extensions `KHR_mesh_quantization`, `EXT_meshopt_compression`.
+     - Browser harness verified: size `[0.568, 1, 0.398]`, center `[0, 0.5, 0]`, meshes 1, animations [].
+     - Render screenshot at `F:\Chess\docs\asset-previews\pawn-render.png` shows a realistic armored medieval infantryman with sword and shield.
+   - `F:\Chess\public\assets\models\white\knight.glb` — NOT yet downloaded. Knight generation was submitted and is pending. Task id `01a2a3db-5c8c-7200-a388-b6c446ca46ee`, idempotency key `wok-knight-v1`, family `smart_mesh`, model version `Nexus-v2.0-20260801`, texture true, pbr true, face_limit 16000, submitted 2026-12-23T17:03:12Z. Must poll `mcp__tripo__tripo_get_model_task`, then export/download.
+   - `F:\Chess\scripts\model-harness.ts`
+     - Three.js browser harness: creates WebGLRenderer, scene, hemisphere + directional light, ground, loads GLB with `GLTFLoader` and `loader.setMeshoptDecoder(MeshoptDecoder)`, centers model bottom at y=0, frames camera by height, sets `window.__MODEL_READY`, `window.__MODEL_ERROR`, `window.__MODEL_INFO`.
+     - Bundled to `public/__harness.js` with global esbuild (`--bundle --format=esm`). These harness files (`public/__harness.html`, `public/__harness.js`, `scripts/model-harness.ts`) are temporary and can be removed later.
+   - `F:\Chess\scripts\serve.mjs`
+     - Minimal static server: `node scripts/serve.mjs <root> <port>`. MIME map, safe path check, SPA fallback for extensionless paths, no-cache. Currently running in background on port 4317 (task `btqbrerrw`) serving `public`.
+   - `F:\Chess\scripts\shot.cjs`
+     - Puppeteer screenshot script using global puppeteer + system Chrome headless with SwiftShader WebGL flags. Takes URL, output path, ready flag, error flag. Logs console/page errors, request failures, HTTP >=400. Usage used: `node scripts/shot.cjs 'http://127.0.0.1:4317/__harness.html' 'docs/asset-previews/pawn-render.png'`.
+   - `F:\Chess\src\game\types.ts`
+     - Shared types and constants: `PieceType` (`p|n|b|r|q|k`), `PieceColor` (`w|b`), `PromotionPiece` (`q|r|b|n`), `PieceOnBoard`, `MoveInfo`, `GameOverReason`, `GameStatus`, `CapturedSummary`, `MoveRequest`, `NoticeKind`, `Notice`, `GamePhase` (`menu|playing|gameover`), `CameraView` (`menu|board|combat|victory`), `CameraPreset` (`default|tactical|dramatic`), `GraphicsQuality`, `GameSettings`.
+     - `MoveInfo` fields: from, to, color, piece, captured?, capturedSquare?, promotion?, flags, san, before, after, rookFrom?, rookTo?, isCapture, isEnPassant, isCastle, isPromotion, givesCheck, givesCheckmate.
+     - `GameStatus`: turn, inCheck, checkSquare, isCheckmate, isStalemate, isDraw, isGameOver, drawReason, reason, winner, kingSquare `{w,b}`.
+     - Constants: `PIECE_NAMES`, `PIECE_FULL_NAMES`, `PIECE_VALUES`, `PIECE_GLYPHS`, `PIECE_LORE`, `INITIAL_COUNTS`.
+   - `F:\Chess\src\utils\boardCoordinates.ts`
+     - `FILES`, `RANKS`, `BOARD_TOP=0`, `SQUARE_SIZE=1`; `isSquareName`, `fileIndex`, `rankIndex`, `squareToWorld(square,y=0)`, `squareToBoardPoint`, `boardPointToWorld`, `worldToSquare`, `isDarkSquare`, `isLightSquare`, `baseHeading(color)` (white π, black 0), `headingToward(from,to) = atan2(dx,dz)`, `pointDistance`, `lerpPoint`, `knightPath(from,to)` (returns `[from, corner, to]` with 2+1 L-shape), `samplePolyline(points,t)`, `squareColorForIndex`.
+   - `F:\Chess\src\game\chessEngine.ts`
+     - Wraps chess.js as sole rules source. Exports `EngineMove`, `EngineMoveRequest`, `createChess`, `oppositeColor`, `getLegalMoves`, `getLegalTargets`, `needsPromotion`, `findLegalMove`, `applyMove` (validates first, returns null on illegal), `toMoveInfo`, `getPieces`, `getKingSquare`, `getStatus`, `getHistory`, `getLastMove`, `getCaptured`, `sortCaptured`, `materialScore`, `getFen`, `getTurn`, `undoMove`, `isPromotionPiece`.
+     - `toMoveInfo` derives rook squares for castling (`h1→f1`, `a1→d1`, `h8→f8`, `a8→d8`), en passant captured square (`to[0] + (white?'5':'4')`), check flags from SAN `+`/`#`.
+     - `getStatus` prioritizes checkmate, stalemate, then draw reasons: insufficient material, threefold repetition, fifty-move rule, generic draw. Winner is opposite side to move on checkmate.
+     - `getCaptured` derives captures from verbose history so promotions never count as captures; `materialScore` uses q=9,r=5,b=3,n=3,p=1.
+   - `F:\Chess\src\game\sequence.ts`
+     - Pure animation timeline builder/evaluator. Exports `SequenceKind` (`move|capture|checkmate`), `SequencePath` (`line|knight|ranged`), `EffectKind`, `SoundName`, `SequenceCue`, `SequencePhases`, `BattleSequence`, `BuildSequenceOptions`, `Pose`, `SequenceFrame`, `buildSequence(move, options)`, `evaluateSequence(seq, time)`, `getStrikePosition(seq)`.
+     - Durations: move per piece p=.55,n=.9,b=.78,r=.88,q=.72,k=.98; capture approach p=.4,n=.58,b=.38,r=.5,q=.42,k=.46; strike p=.2,n=.26,b=.48,r=.32,q=.26,k=.32; death p=.5,n=.68,b=.62,r=.78,q=.78,k=.85; settle p=.34,n=.46,b=.4,r=.5,q=.4,k=.44; finish hold .22; fade .28.
+     - `buildSequence` sets phases, cues, camera, attacker/defender/secondary/checkmate data. Capture camera mode `combat`, focus 58% along from→to. Checkmate extends with `royalStart = actionEnd + .12`, `royalFallAt = royalStart + .55`, `royalEnd = royalFallAt + .95`, `duration = royalEnd + .45`; cues check/royal/defeat/heavy/victory; `checkmate` loser/winner/kingSquare/kingPos.
+     - Capture cues vary by attacker: bishop = holy cast + holy impact + soft clash; rook = shockwave + heavy; queen = slash + sparks + clash; king = slash + shockwave + heavy; knight = slash + sparks + clash + soft heavy; pawn = sparks + clash; all add dust, death sound, and optional check cue.
+     - `evaluateSequence` returns poses for attacker, defender, secondary rook, checkmate king, bishop projectile, `cameraPhase` (`action|royal|done`), `finished`. Knight quiet moves follow the exact L path with hop; knight captures use [from, L-corner, stage]; defender faces attacker and topples backward (`rotX` to −π/2) then fades; bishop fires an arcing orb during strike; checkmate king staggers then falls backward during royal phase and stays fallen.
+   - `F:\Chess\src\game\gameState.ts`
+     - Zustand store `useGameStore` plus helpers `DEFAULT_SETTINGS`, `drawReasonLabel`, `victoryHeadline`, `displayTurn`, `isInputLocked`, `PendingPromotion`, `GameStore`.
+     - State: `chess` (Chess instance), `revision`, `phase`, `selected`, `legalTargets`, `pendingPromotion`, `lastMove`, `history`, `status`, `captured`, `activeSequence`, `showVictory`, `notice`, `settings`, `cameraView`, `cameraPreset`, `cameraFocus`, `cameraNonce`.
+     - Actions: `startGame` (chess.reset, phase playing, camera board, preset default), `restart` (same), `returnToMenu` (phase menu, camera menu, keeps current board position), `selectSquare`, `attemptMove`, `choosePromotion`, `cancelPromotion`, `completeSequence`, `undo`, `clearNotice`, `setSetting`, `setCameraView`, `setCameraPreset`.
+     - `attemptMove`: guards lock; checks piece/turn; if promotion needed and no promotion piece, sets `pendingPromotion` and returns `'promotion'`; validates via `findLegalMove`; applies via `applyMove`; updates history/status/captured; calls `buildSequence(moveInfo, {check, checkmate, checkSquare, checkmateKingSquare})`; sets activeSequence, clears selection, sets CHECK or PROMOTION notice, switches camera to `combat` when sequence camera mode is combat.
+     - `completeSequence(id)`: ignores stale ids; clears activeSequence; if game over sets `phase='gameover'`, `showVictory=true`; checkmate sets notice CHECKMATE, `cameraView='victory'`, `cameraFocus` to losing king square; stalemate/draw sets notice and board camera; otherwise returns camera to board.
+     - `undo`: disallowed during activeSequence/pendingPromotion; calls chess.undo, re-derives state, phase playing, clears victory/notice, camera board.
+     - Settings persist under `war-of-kings-settings-v1` in localStorage with try/catch guards.
+   - No tests, UI, 3D components, build scripts, README, asset manifest, or audio modules have been created yet.
+
+4. Errors and fixes:
+   - Initial Bash command combining version/browser checks with `npx playwright --version` was denied by the Claude Code auto-mode classifier. I did not retry it; I used separate safe checks and found Chrome directly.
+   - `npm install -D vite @vitejs/plugin-react typescript @types/react @types/react-dom @types/three vitest` was denied by the auto-mode classifier. This must not be retried or circumvented. Workaround: use globally installed esbuild, TypeScript, and Puppeteer; Parcel global was tested but is broken (`node:internal/modules/cjs/loader` error), so esbuild is the planned bundler. If Vite is strictly required later, user approval is needed.
+   - Tripo pawn preview image URL returned HTTP 403; skipped preview, export GLB succeeded and rendered correctly.
+   - First harness test failed with `EADDRINUSE` on port 4173. Investigation showed an existing node process PID 10500 (not started by me) serving port 4173 and returning HTML for every path (including `/__harness.js` and `/assets/models/white/pawn.glb`, both 912 bytes text/html), so the real JS/GLB never loaded and the model-ready wait timed out. Fixed by starting my own `scripts/serve.mjs public 4317` and using `http://127.0.0.1:4317/__harness.html`; harness then reported `ready: true`. Do not kill PID 10500 unless user asks; port 4317 background server task is `btqbrerrw`.
+   - `shot.cjs` was patched to log HTTP >=400 responses; only `favicon.ico` 404 appears.
+   - Global `parcel --version` failed; not used.
+   - No user feedback/corrections have been received beyond the original brief.
+
+5. Problem Solving:
+   - Confirmed GMI account state: `balance_usd` `"0.00"`, `promotion_credit_usd` `"207.87"`; usage note says LLM token usage undetermined, but image generation succeeded. GMI model search showed `gpt-image-2.5-sunburst-generate` at list price 13250 micro-USD (~$0.01325) per image; high 1536×1024 estimate was `$0.04191`; key art generation succeeded at that cost. Total image spend so far ≈ $0.04, leaving ≈ $9.96 of the strict $10 cap.
+   - Confirmed Tripo smart_mesh generation + export + download + Three.js meshopt rendering pipeline works end to end for the pawn. Pawn has no rig/animations, so either use procedural whole-body animation on the static GLB or attempt Tripo rig/retarget later. The Tripo MCP tools loaded: `tripo_text_to_model`, `tripo_get_model_task`, `tripo_export_model`, `tripo_get_model_export`, `tripo_get_model_asset`, `tripo_rig_model`, `tripo_retarget_model`, `tripo_text_to_motion`, `tripo_list_motion_presets`, `tripo_list_model_exports`; GMI tools loaded: `get_account_summary`, `search_models`, `get_model`, `estimate_generation`, `submit_generation`, `get_generation`, `list_generations`.
+   - Verified pawn GLB through headless Chrome screenshot; pawn is realistic, single isolated subject, no background/text, suitable as game asset.
+   - Designed architecture to avoid animations altering chess outcomes: engine moves immediately, animation sequence is display-only, input locked during sequence, attacker/defender ghosts rendered by director, and regular pieces reappear at final squares after sequence.
+   - Need to keep GMI budget accounting in a manifest/docs, and keep asset manifest mapping piece type/color → GLB path, with white/black copies (same generated geometry, runtime dark material variant for Black) and fallback placeholders only if assets missing.
+   - Need to handle camera rig carefully with OrbitControls: board view user orbit/zoom, cinematic combat/victory auto camera, save/restore board pose, optional cinematics setting, slow menu orbit behind menu overlay. CameraView state in store drives it.
+   - Need to build main menu, HUD, modals, victory overlay, responsive CSS, audio synthesis, environment, effects, loading/progress, and final docs/screenshots/video/asset manifest.
+
+6. All user messages:
+   - One real user message: the two pasted_content blocks (`id="a63e"`) containing the full “WAR OF KINGS — Complete Game Development Master Prompt” (tagline “Every Move Is a Battle. Every Piece Is a Warrior.”; project type cinematic 3D chess game; realistic medieval warfare; classic chess; Tripo3D assets; GMI Cloud images max $10; Astra 6.3; browser 3D; recommended React/TypeScript/Three.js/R3F/Drei/chess.js; sections 1–16 and final expectation) and section “# 5. TRIPO3D MCP — AI 3D ASSET GENERATION” with strict workflow, generation order, animation compatibility, and execution rules.
+   - Security/constraint instructions from the user that must remain in force verbatim in substance: “All 3D models must be generated using the connected Tripo3D MCP tools. Do not ask me to manually generate models through the Tripo3D website. The coding agent must discover and use the available Tripo3D MCP tools to generate the assets directly.” “Do not invent MCP tool names, parameters, asset URLs or file paths. Use only the actual tools and outputs returned by Tripo3D MCP.” “The total image-generation expenditure must NEVER exceed $10. This is a strict budget limit. Before generating any image, check the available model pricing and estimate the cost. Do not generate images unnecessarily.” “Use GMI Cloud for image generation only, respecting the $10 budget. Never exceed the image-generation budget.” “Do not generate 3D models through code. All final character models will be generated separately using Tripo3D.” “Use placeholder models until the actual GLB files are available.” “Do not use copyrighted music without permission.” “The final game must use the actual generated Tripo3D assets, not permanent primitive placeholders.” “Do not claim a feature is complete unless it has been tested.” “Do not silently skip difficult requirements.”
+   - Current compaction/summary request is the only other user-role instruction; no additional feature feedback was provided.
+
+7. Pending Tasks:
+   - Poll the pending Tripo knight task (`01a2a3db-5c8c-7200-a388-b6c446ca46ee`); on success, export GLB, download to `public/assets/models/white/knight.glb`, copy to black variant, inspect/render, then generate King, Queen, Bishop, Rook (and optionally environment assets) one at a time, serialized per Tripo plan concurrency. Keep manifest/docs of task IDs, model IDs, export IDs, local files.
+   - Possibly test Tripo rigging/retargeting on the pawn (and humanoids) if time/credits permit; otherwise implement procedural whole-body animation and document the limitation/alternative.
+   - Generate remaining GMI images only as needed within budget, especially battlefield/loading/menu background and maybe White/Black army reference images, checking estimates first and logging every cost; total must stay under $10.
+   - Create asset manifest and copy generated GLBs into both `white/` and `black/` directories; implement team material tinting, GLB loading with MeshoptDecoder, scale/orientation normalization, fallback placeholders, and optional baked-clip support.
+   - Write and run tests for chessEngine, sequence, gameState, board coordinates (Node `--experimental-strip-types --test`), covering all required scenarios including rapid-click lock, undo, promotion, castling, en passant, checkmate, stalemate, draws, and animation/state synchronization.
+   - Implement build scripts (`scripts/build.mjs`, `scripts/dev.mjs`) using global esbuild, update package.json scripts, add `index.html`, `src/main.tsx`, `src/App.tsx`, styles.
+   - Implement 3D scene/components: board, tile materials, highlights/labels, environment (ruins, pillars, banners, debris, fog, dust, sky, lighting), GLB piece rendering, selection/legal targets, PieceLayer hiding animated pieces, BattleDirector, effects (sparks, slash, holy projectile, shockwave, dust, hoof, royal, promote, check), CameraRig with board/combat/victory/menu modes and controls.
+   - Implement audio manager with synthesized ambience, footsteps, horse, sword swing, clashes, heavy impacts, holy projectile, death, check, victory/defeat music, volume controls.
+   - Implement full premium UI: main menu with key art and live/animated background, How to Play, Settings, Credits, loading screen, turn indicator, captured display, move history, undo/restart/menu, camera controls, sound controls, promotion chooser, CHECK banner, checkmate cinematic state, victory/draw screen, responsive/mobile layout, accessibility basics.
+   - Verify build, browser screenshot/playthrough, all tests, performance, and error handling; produce README/docs, screenshots, gameplay video, Tripo3D evidence, GMI cost manifest, Devpost materials; maintain explicit missing-assets/unfinished-features list.
+
+8. Current Work:
+   Immediately before this summary, I had just written `F:\Chess\src\game\gameState.ts` (Zustand store), completing the initial pure game-core files (`types.ts`, `boardCoordinates.ts`, `chessEngine.ts`, `sequence.ts`, `gameState.ts`). No tests have been written or run yet. The last completed tool action was creating `src/game/gameState.ts`; the previous assistant text was “Now the state store that ties chess.js to selection, promotion, undo, restart, capture summaries, the battle sequence, and camera/notice state.”
+   The Tripo knight generation was submitted and is still pending at the time of summary; no poll/export has been done for it yet. The GMI key art and Tripo pawn GLB are downloaded and verified. A background static server (`node scripts/serve.mjs public 4317`, task `btqbrerrw`) may still be running; the harness files and `public/__harness.js` are temporary.
+
+9. Optional Next Step:
+   Continue directly from the just-written core: (a) poll the pending knight task and export/download the GLB if successful; (b) create `tests/` for chessEngine, sequence, gameState, and board coordinates and run them with `node --experimental-strip-types --test tests/*.test.ts`; (c) then write the esbuild build/dev scripts and begin the React/Three.js application (board, piece loading, BattleDirector, UI). This is directly in line with the user’s instruction: “Build Phase 1 first and verify that chess works correctly” and “After each phase, run the application, test it and fix errors before continuing. Do not stop after writing a plan. Start building the actual game.” The immediately preceding work was the game-state store; the next action should be testing the core and polling the knight asset, not starting unrelated tasks.
+
+If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: C:\Users\User\.claude\projects\F--Chess\212272ba-fa8a-4901-af69-55f85ac850c6.jsonl
+Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+
+The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.

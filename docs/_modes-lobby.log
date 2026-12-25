@@ -1,0 +1,35 @@
+
+== lobby-01 idle panel
+  [PASS] host: Lobby menu item clicked
+  [PASS] host: lobby panel open, store idle
+  [PASS] host: two lobby cards (create / join)
+  [PASS] host: join button disabled with an empty code
+  [PASS] host: name typed
+  (shot modes-lobby-panel.png)
+  (32.0s)
+
+== lobby-02 host creates the lobby
+  [PASS] host: Create lobby clicked
+  [PASS] host: lobby is waiting for an opponent
+  [PASS] host: 6-character code shown (WRXHH6)
+  [PASS] host: code matches the store
+  [PASS] host: share URL carries the code
+  [PASS] host: invite link points at this app
+  [PASS] host: relay connected
+  [PASS] host: relay badge says online
+  [PASS] host: waiting text mentions the opponent entering the code
+  [PASS] host: copy buttons offered
+  (shot modes-lobby-waiting.png)
+  (3.8s)
+
+== lobby-03 guest joins via the invite link
+  [PASS] invite code captured
+  [PASS] guest + third player loaded
+  [PASS] guest: invite link opens the Lobby panel
+  [PASS] guest: code prefilled from the link
+  [PASS] guest: lobby parameter removed from the URL after use
+  [PASS] guest: name typed
+  [PASS] guest: join button enabled with a full code
+  (shot modes-lobby-invite.png)
+  [PASS] guest: Join lobby clicked
+  [PASS] guest: enters the joining state

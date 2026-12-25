@@ -1,0 +1,16 @@
+# Dependencies (restored by `npm install`)
+node_modules/
+
+# Build output (rebuilt by `npm run build`; Vercel runs it on deploy)
+dist/
+
+# Local editor / agent settings
+.claude/settings.local.json
+
+# Scratch and debug output
+scripts/_dbg-*.cjs
+docs/_dbg-*.log
+
+# Intermediate asset experiments and image crops (kept on disk, not part of the deliverable)
+docs/_rigtest/
+docs/_crops/
